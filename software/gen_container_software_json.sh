@@ -38,6 +38,7 @@
 #   REPO_BRANCH         develop              (REPO_* is only used by -download)
 #   REPO_PATH           software
 #   CURL_MAX_TIME       60                   (seconds per download)
+#   CHANGES_MAX         40                   (entries of "changes" in the product JSON)
 #
 # Exit codes: 0 = OK
 #             1 = a JSON file could not be generated
@@ -66,10 +67,15 @@ REPO_BRANCH="${REPO_BRANCH:-develop}"
 REPO_PATH="${REPO_PATH:-software}"
 
 CURL_MAX_TIME="${CURL_MAX_TIME:-60}"
+CHANGES_MAX="${CHANGES_MAX:-40}"
+
+# Time of this run, used for files with uncommitted changes
+NOW=$(date -u +%Y%m%d%H%M%S)
 
 TEMP_DIR=
 ISSUE_FILE=
 WARNING_FILE=
+GENERATED_FILE=
 CORRECTED_LINES=0
 GENERATE_FAILED=0
 CHECK_SKIPPED=0
@@ -114,9 +120,110 @@ get_file_date_time()
   szStatus=$(git status --porcelain -- "$szFile" 2>/dev/null) || return 1
 
   if [ -n "$szStatus" ]; then
-    date -u +%Y%m%d%H%M%S
+    echo "$NOW"
   else
-    TZ=UTC git log -1 --date=format-local:%Y%m%d%H%M%S --format=%cd -- "$szFile"
+    TZ=UTC git log -1 --first-parent --date=format-local:%Y%m%d%H%M%S --format=%cd -- "$szFile"
+  fi
+}
+
+
+# Build the version changes from the git history of current_version.txt, newest first.
+# One entry per commit which changed a version, uncommitted changes are the first one.
+# Writes $TEMP_DIR/changes.json. Not written outside of a git repository.
+
+get_version_changes()
+{
+  local szCommit=
+  local szDate=
+  local szNewerDate=
+  local iCount=0
+
+  if [ ! -s "$VERSION_TXT_FILE" ] || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    return 0
+  fi
+
+  {
+    if [ -n "$(git status --porcelain -- "$VERSION_TXT_FILE")" ]; then
+      echo "- $NOW"
+    fi
+
+    TZ=UTC git log --first-parent --date=format-local:%Y%m%d%H%M%S --format='%H %cd' -- "$VERSION_TXT_FILE" 2>/dev/null
+  } > "$TEMP_DIR/revisions.txt"
+
+  : > "$TEMP_DIR/changes.lines"
+
+  # Compare each revision with the next older one
+  while read -r szCommit szDate; do
+
+    if [ "$iCount" -ge "$CHANGES_MAX" ]; then
+      break
+    fi
+
+    if [ "$szCommit" = "-" ]; then
+      cp -f "$VERSION_TXT_FILE" "$TEMP_DIR/older.txt"
+    else
+      git show "$szCommit:./$VERSION_TXT_FILE" > "$TEMP_DIR/older.txt" 2>/dev/null || continue
+    fi
+
+    if [ -n "$szNewerDate" ]; then
+      jq -nc --arg date "$szNewerDate" --rawfile old "$TEMP_DIR/older.txt" --rawfile new "$TEMP_DIR/newer.txt" '
+        def versions:
+          [ split("\n")[] | rtrimstr("\r") | select(startswith("#") | not) | split("|")
+            | select(length >= 2) | {key: .[0], value: (.[1:] | join(""))} ] | from_entries;
+        def entry:
+          capture("^(?<product>.+)-(?<release>[0-9][0-9.]*)$") // {product: ., release: "latest"};
+
+        ($old | versions) as $o
+        | ($new | versions) as $n
+        | [ ( $n | to_entries[] | select($o[.key] != .value)
+              | (.key | entry)
+                + (if $o[.key] == null then {} else {previousVersion: $o[.key]} end)
+                + {version: .value} ),
+            ( $o | to_entries[] | select($n[.key] == null)
+              | (.key | entry) + {previousVersion: .value} ) ]
+        | select(length > 0)
+        | {publishDateTime: $date, product: .}
+      ' > "$TEMP_DIR/change.json"
+
+      if [ -s "$TEMP_DIR/change.json" ]; then
+        cat "$TEMP_DIR/change.json" >> "$TEMP_DIR/changes.lines"
+        iCount=$((iCount + 1))
+      fi
+    fi
+
+    mv -f "$TEMP_DIR/older.txt" "$TEMP_DIR/newer.txt"
+    szNewerDate=$szDate
+
+  done < "$TEMP_DIR/revisions.txt"
+
+  jq -s '.' "$TEMP_DIR/changes.lines" > "$TEMP_DIR/changes.json"
+}
+
+
+# List the versions which differ from the committed current_version.txt.
+# Nothing is shown without changes or outside of a git repository.
+
+show_version_changes()
+{
+  local szResult=
+
+  if [ ! -s "$TEMP_DIR/changes.json" ]; then
+    return 0
+  fi
+
+  szResult=$(jq -r --arg now "$NOW" '
+    .[0] | select(.publishDateTime == $now) | .product[]
+    | "  \(.product) \(.release): "
+      + (if .previousVersion == null then "\(.version) (new)"
+         elif .version == null then "\(.previousVersion) (removed)"
+         else "\(.previousVersion) -> \(.version)" end)
+  ' "$TEMP_DIR/changes.json" | tr -d '\r')
+
+  if [ -n "$szResult" ]; then
+    echo
+    echo "Version changes since the last commit:"
+    echo
+    echo "$szResult"
   fi
 }
 
@@ -158,6 +265,7 @@ txt_to_json()
   local szFilter="$4"
   local szParsed="$TEMP_DIR/$szKey.parsed"
   local szDateTime=
+  local szChanges=
   local szLines='
     def issue($text): "\($file):\(.n) \($text)";
     def plain: test("^[A-Za-z0-9._+-]+$");
@@ -193,8 +301,17 @@ txt_to_json()
     echo "Warning: No git date for $szTxtFile, publishDateTime is omitted" >&2
   fi
 
-  if ! jq --arg date "$szDateTime" --arg key "$szKey" \
-       '(if $date == "" then {} else {publishDateTime: $date} end) + {($key): [.entries[].e]}' \
+  # Only the product JSON gets the version changes
+  echo null > "$TEMP_DIR/none.json"
+  szChanges="$TEMP_DIR/none.json"
+
+  if [ "$szKey" = "product" ] && [ -s "$TEMP_DIR/changes.json" ]; then
+    szChanges="$TEMP_DIR/changes.json"
+  fi
+
+  if ! jq --arg date "$szDateTime" --arg key "$szKey" --slurpfile changes "$szChanges" \
+       '(if $date == "" then {} else {publishDateTime: $date} end) + {($key): [.entries[].e]}
+        + (if $changes[0] == null then {} else {changes: $changes[0]} end)' \
        "$szParsed" > "$szJsonFile.tmp"; then
     add_issue "$szJsonFile: cannot be written"
     GENERATE_FAILED=1
@@ -203,7 +320,7 @@ txt_to_json()
   fi
 
   mv -f "$szJsonFile.tmp" "$szJsonFile"
-  echo "$szTxtFile -> $szJsonFile"
+  printf '  %-28s %4s entries\n' "$szJsonFile" "$(jq '.entries | length' "$szParsed" | tr -d '\r')" >> "$GENERATED_FILE"
 }
 
 
@@ -421,14 +538,21 @@ ISSUE_FILE="$TEMP_DIR/issues.txt"
 : > "$ISSUE_FILE"
 WARNING_FILE="$TEMP_DIR/warnings.txt"
 : > "$WARNING_FILE"
+GENERATED_FILE="$TEMP_DIR/generated.txt"
+: > "$GENERATED_FILE"
 
 if [ "$DOWNLOAD" = "1" ]; then
   download_txt_files || exit 1
 fi
 
+get_version_changes
+
 # Run all steps, even if one of them reports issues
 txt_to_json "$SOFTWARE_TXT_FILE" "$SOFTWARE_JSON_FILE" software "$SOFTWARE_FILTER"
 txt_to_json "$VERSION_TXT_FILE" "$PRODUCT_JSON_FILE" product "$PRODUCT_FILTER"
+
+echo
+
 check_against_hcl "$TEMP_DIR/software.parsed"
 
 echo
@@ -438,7 +562,7 @@ if [ -s "$ISSUE_FILE" ]; then
   echo
   cat "$ISSUE_FILE"
 else
-  echo "No issues found"
+  echo "Entries OK"
 fi
 
 if [ -s "$WARNING_FILE" ]; then
@@ -451,6 +575,15 @@ fi
 if [ "$CORRECTED_LINES" != "0" ]; then
   echo
   echo "Proposed corrections for $CORRECTED_LINES lines: $HCL_DIR/$SOFTWARE_CORRECTED_FILE"
+fi
+
+show_version_changes
+
+if [ -s "$GENERATED_FILE" ]; then
+  echo
+  echo "Generated files:"
+  echo
+  cat "$GENERATED_FILE"
 fi
 
 echo

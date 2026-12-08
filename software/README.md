@@ -94,6 +94,36 @@ Required tools: `bash`, `curl`, `git`, `jq`
 | `product`         | Product name                                                             |
 | `release`         | Release branch, or `latest` for the overall latest version               |
 | `version`         | Latest version of the release                                            |
+| `changes`         | Version changes, see below                                               |
+
+### changes
+
+The history of the versions, built from the git history of `current_version.txt`. Newest first,
+one entry per commit which changed a version. Uncommitted changes are the first entry.
+
+```json
+  "changes": [
+    {
+      "publishDateTime": "20261208154500",
+      "product": [
+        { "product": "domino", "release": "latest", "previousVersion": "14.5.1FP1", "version": "14.5.1FP2" }
+      ]
+    }
+  ]
+```
+
+A new version has no `previousVersion`, a removed one has no `version`.
+The number of entries is limited by `CHANGES_MAX` (20). A shallow clone has a shorter history.
+
+To show what changed since an older copy, take the entries which are newer than its `publishDateTime`:
+
+```bash
+since=$(jq -r .publishDateTime product_latest_old.json)
+```
+
+```bash
+jq --arg since "$since" '[.changes[] | select(.publishDateTime > $since)]' product_latest.json
+```
 
 Find the latest version of a product:
 
@@ -124,6 +154,14 @@ diff software.txt hcl/software_corrected.txt
 ```
 
 A JSON file is not replaced if its text file has lines which cannot be read.
+
+At the end of a run, the versions which differ from the committed `current_version.txt` are listed:
+
+```text
+Version changes since the last commit:
+
+  domino latest: 14.5.1FP1 -> 14.5.1FP2
+```
 
 ## Options
 
@@ -160,6 +198,8 @@ Every setting can be overridden by an environment variable. Relative paths start
 | `REPO_BRANCH`             | `develop`                               | Used by `-download`                  |
 | `REPO_PATH`               | `software`                              | Used by `-download`                  |
 | `CURL_MAX_TIME`           | `60`                                    | Timeout of a download in seconds     |
+| `CHANGES_MAX`             | `20`                                    | Entries of `changes` in product JSON |
 
 A directory on the command line takes precedence over `TXT_DIR`.
+
 
