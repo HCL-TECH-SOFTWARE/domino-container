@@ -5,7 +5,7 @@ This directory is used to host the installation packages that will be used insid
 All packages required for building the corresponding image should be located in this folder without using any sub folders. You must download the software before building the image(s). File names are important so please keep the default file names.
 
 ##  Software Repository Server
-The software repository server is used by the build scripts to download IBM software packages rather than adding them to the image. It is not required to start or stop this repository server manually, all actions are taken care of in the build scripts. However, we are providing the script ```software-repo.sh``` for manual handling in case its required.
+The software repository server is used by the build scripts to download HCL software packages rather than adding them to the image. It is not required to start or stop this repository server manually, all actions are taken care of in the build scripts. However, we are providing the script ```software-repo.sh``` for manual handling in case its required.
 
 ### Hosting this software repository
 
