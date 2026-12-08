@@ -1,0 +1,131 @@
+{
+  "publishDateTime": "20261208134229",
+  "product": [
+    {
+      "product": "domino",
+      "version": "14.5.1FP2"
+    },
+    {
+      "product": "domino",
+      "release": "14.5",
+      "version": "14.5FP1"
+    },
+    {
+      "product": "domino",
+      "release": "14.0",
+      "version": "14.0FP5"
+    },
+    {
+      "product": "domino",
+      "release": "12.0.2",
+      "version": "12.0.2FP8"
+    },
+    {
+      "product": "domiq",
+      "version": "14.5.1FP1"
+    },
+    {
+      "product": "domiq",
+      "release": "14.5.1",
+      "version": "14.5.1FP1"
+    },
+    {
+      "product": "domiq",
+      "release": "14.5",
+      "version": "14.5"
+    },
+    {
+      "product": "traveler",
+      "version": "14.5.1FP2"
+    },
+    {
+      "product": "traveler",
+      "release": "14.5.1",
+      "version": "14.5.1FP2"
+    },
+    {
+      "product": "leap",
+      "version": "1.1.12"
+    },
+    {
+      "product": "verse",
+      "version": "3.2.8"
+    },
+    {
+      "product": "capi",
+      "version": "14.5.1"
+    },
+    {
+      "product": "daostune",
+      "version": "2.0"
+    },
+    {
+      "product": "safelinx",
+      "version": "1.4.5fp1"
+    },
+    {
+      "product": "nomadweb",
+      "version": "1.0.22"
+    },
+    {
+      "product": "nomad",
+      "version": "1.0.22"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.8"
+    },
+    {
+      "product": "tika",
+      "version": "3.3.3"
+    },
+    {
+      "product": "borg",
+      "version": "1.4.1"
+    },
+    {
+      "product": "domborg",
+      "version": "0.9.7"
+    },
+    {
+      "product": "node_exporter",
+      "version": "1.12.1"
+    },
+    {
+      "product": "alloy",
+      "version": "1.12.2"
+    },
+    {
+      "product": "domprom",
+      "version": "1.0.8"
+    },
+    {
+      "product": "domfwd",
+      "version": "1.0.2"
+    },
+    {
+      "product": "iqsuite",
+      "version": "28.3.1"
+    },
+    {
+      "product": "mysql-jdbc",
+      "version": "9.4.0"
+    },
+    {
+      "product": "mssql-jdbc",
+      "version": "13.2.1"
+    },
+    {
+      "product": "postgresql-jdbc",
+      "version": "42.7.13"
+    },
+    {
+      "product": "mariadb-jdbc",
+      "version": "3.5.7"
+    },
+    {
+      "product": "nshmailx",
+      "version": "1.2.6"
+    }
+  ]
+}

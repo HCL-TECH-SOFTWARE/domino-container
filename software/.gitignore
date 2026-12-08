@@ -1,0 +1,6 @@
+# Downloaded HCL file list and proposed corrections of gen_container_software_json.sh
+hcl/
+
+# Left over if a run is interrupted
+*.tmp
+

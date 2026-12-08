@@ -1,0 +1,872 @@
+{
+  "publishDateTime": "20261208134229",
+  "software": [
+    {
+      "product": "domino",
+      "version": "12.0.1",
+      "fileName": "Domino_12.0.1_Linux_English.tar",
+      "fileID": "KXZL98shF9eVViZ1kNloJ",
+      "sha256": "a9d561b05f7b6850ed1230efa68ea1931cfdbb44685aad159613c29fa15e5eea"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.1FP1",
+      "fileName": "Domino_1201FP1_Linux.tar",
+      "fileID": "Pmj4bQCccOcjdRNaP0wXr",
+      "sha256": "7aad22da2dfaa43ff3766d0894014da8d522b19aa5dacaf7a7a0bf6f34ad6d1d"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.1FP1IF2",
+      "fileName": "1201FP1HF166-linux64.tar",
+      "fileID": "cF2UYepFMzNlGegkOLm4V",
+      "sha256": "572b1771118d3e06df8013b7b8b2973e062993cbfe8c1470527f852023712ecc"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2",
+      "fileName": "Domino_12.0.2_Linux_English.tar",
+      "fileID": "BCFxsZl807CUuZfV80Txf",
+      "sha256": "84ba743b1f5fd378b4dabd694852ddd54c6f349dc5341d275a9f68a80d2e7bbd"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP1",
+      "fileName": "Domino_1202FP1_Linux.tar",
+      "fileID": "xgcdzZQRpq6Fww2R5D3FY",
+      "sha256": "b9878d5d2626bdb3a41dc066d1a35f9beb71583b4b9e1d00dfa971442d7b100c"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP2",
+      "fileName": "Domino_1202FP2_Linux.tar",
+      "fileID": "Q5xrd7kHRMPo2KZ7rxQjL",
+      "sha256": "389e73fe84b0431b9923e2b6a11f382234628e76885eeb26a7235d9d44ed889e"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP3",
+      "fileName": "Domino_1202FP3_Linux.tar",
+      "fileID": "3peRmulmdWyCuzMeqVIFW",
+      "sha256": "959803c0998ad6b402e366b3bb364ec677baa1a12eed5987c3492604721831bf"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP4",
+      "fileName": "Domino_1202FP4_Linux.tar",
+      "fileID": "N0hQIwHvBGDQzhM7ma4Ya",
+      "sha256": "75014c847e70f193b11ba2830126dceb6b6f1ebdb8eafa18e6486bd432c71282"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP5",
+      "fileName": "Domino_1202FP5_Linux.tar",
+      "fileID": "BbpNRmjJgS2rhLIWkmJom",
+      "sha256": "4fe7214f3d33a62ef10a542854a1cc2f708d880e93f795bd8116974585d726c0"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP5IF2",
+      "fileName": "1202FP5HF12-linux64.tar",
+      "fileID": "UkpZDfnjQ4vyqKWxBU0X7",
+      "sha256": "eedd3223d222a3f0adef81e3ebc88edcc887b3fe9e54f889c6f254e7bc00d08f"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP6",
+      "fileName": "Domino_1202FP6_Linux.tar",
+      "fileID": "mRe8seSQiVZtNNyH9lq9M",
+      "sha256": "8962f249b7a669e3cd6af3437cb2fe418bf94d62facdaa877c34b6d5a051066a"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP7",
+      "fileName": "Domino_1202FP7_Linux.tar",
+      "fileID": "idkDtL0gDVAsql0QbOg9r",
+      "sha256": "0f31210f9b7be9a077f914f4382adcb5465e7f03a3f95ec199476fe14391ff71"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP7IF1",
+      "fileName": "1202FP7HF25-linux64.tar",
+      "fileID": "NrfAuWh7woC9azMVAuRfS",
+      "sha256": "5c9e599be83d15c4f5e7e87b26e7838dc9e1a790c8510a393690ee4bc9580b9b"
+    },
+    {
+      "product": "domino",
+      "version": "12.0.2FP8",
+      "fileName": "Domino_1202FP8_Linux.tar",
+      "fileID": "LVcmwueOFjqxFJkmlQgHt",
+      "sha256": "c20df3bb7c0137eb0433c4480e7da99cbe6e20e6fbcbcddfd9c73a927734c687"
+    },
+    {
+      "product": "domino",
+      "version": "14.0",
+      "fileName": "Domino_14.0_Linux_English.tar",
+      "fileID": "ZS2SlUJcfR70cNMuQlzQp",
+      "sha256": "5fd08b71e946f11308232170553aaca6f4c60c8bb8d91ef6fb89e3f171bad9a5"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP1",
+      "fileName": "Domino_140FP1_Linux.tar",
+      "fileID": "KnAvDQcFMQHyG20b0Tlo0",
+      "sha256": "9da4297f87544cf7e6520cebf1c5680cd15e8225c8fd2dbdfcd443388d2b8064"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP2",
+      "fileName": "Domino_1400FP2_Linux.tar",
+      "altFileName": "Domino_140FP2_Linux.tar",
+      "fileID": "XN8KJutYRTZokm1rq0Yjt",
+      "sha256": "1785787ef9daefa126eb4c3db6973766d98c9274fb83b6d35ade929406bdc487"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP2IF1",
+      "fileName": "140FP2HF8-linux64.tar",
+      "fileID": "im4m63FM4i5GYiFuXc385",
+      "sha256": "366d10ec0d8d331c66516c2ab3ba01575c9d9ad1f74d5c7cc1e36d4e7774197a"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP2IF3",
+      "fileName": "140FP2HF37-linux64.tar",
+      "fileID": "8FGnFJqF1fVQxW4kOGjM1",
+      "sha256": "63eea39689de14132022d631a4b885b9734df9f99fd104cb702d72344dc424f1"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP3",
+      "fileName": "Domino_1400FP3_Linux.tar",
+      "fileID": "iI0lNI5vWIYjRk8swxVRF",
+      "sha256": "48752551f21fd2da0a56f0ec0ab3fc13beac17542f8d89e68cecb52c91e28598"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP3IF1",
+      "fileName": "140FP3HF9-linux64.tar",
+      "fileID": "SKkU7UWTQwphy6GvTC1tM",
+      "sha256": "dc7d6f0992c9d312c3b53455151fa3224b95d53f2061fc8ca4f02e2e30d9ce90"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP3IF2",
+      "fileName": "140FP3HF16-linux64.tar",
+      "fileID": "0UbA8obxuvCDD4FrGlhci",
+      "sha256": "050fd0b0f2215c82c6ede5f3e7ea48089e0abdbdc0b79267b0b06f4c9324a08a"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP3IF3",
+      "fileName": "140FP3HF34-linux64.tar",
+      "fileID": "IC5EdTU8hIZiY1fjhYkNL",
+      "sha256": "88bc0d504905d71f5b4807eb4ea397715a9080e980a62d546fdbf8eaca594520"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP4",
+      "fileName": "Domino_1400FP4_Linux.tar",
+      "fileID": "x8i622oMr6anVpqc4PZGa",
+      "sha256": "929435ae37283b2150af9b30c0e2c645b7ab8466348253a4a279db86f7cac47e"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP4IF1",
+      "fileName": "1400FP4HF43-linux64.tar",
+      "fileID": "K0alcpFjIrSCrLC50UXRi",
+      "sha256": "ec02d18c1743e6293d1989e45ca8a1be6739ec90a848f94bc3e7cd29d670eee0"
+    },
+    {
+      "product": "domino",
+      "version": "14.0FP5",
+      "fileName": "Domino_1400FP5_Linux.tar",
+      "fileID": "LOajC7LF5YI1dtxGsqtgq",
+      "sha256": "13034d46f71feb1edb3958888ab84272459511d43adf4b0f42ebadae52e58f4b"
+    },
+    {
+      "product": "domino",
+      "version": "14.5",
+      "fileName": "Domino_14.5_Linux_English.tar",
+      "fileID": "oOwLLqwWywMhzhBkbGJoy",
+      "sha256": "6775d563e826114702fc4aacf20f5f086459bd151c3bf01a9e659eaff47ebe79"
+    },
+    {
+      "product": "domino",
+      "version": "14.5FP1",
+      "fileName": "Domino_1450FP1_Linux.tar",
+      "fileID": "kfgG5NPi9E554CEinxKlY",
+      "sha256": "1b64c601f0d9dd6f0e82f383167def9f6eb6521c5fb8659d9f2ffedd13ae48c6"
+    },
+    {
+      "product": "domino",
+      "version": "14.5.1",
+      "fileName": "Domino_14.5.1_Linux_English.tar",
+      "fileID": "aQGssmfpFOcBmeSYPYEUk",
+      "sha256": "4679caa8f519faa34db7e36ea74e7bced45aaea3f2041e69608d6cd95539b2f8"
+    },
+    {
+      "product": "domino",
+      "version": "14.5.1IF1",
+      "fileName": "1451HF36-linux64.tar",
+      "fileID": "5gqrrxF99nJnApdhaSWx2",
+      "sha256": "ecf40bc41200fea55364eb5d5f2b3cd861ef37b73d914ff74b95863c6c2ec042"
+    },
+    {
+      "product": "domino",
+      "version": "14.5.1FP1",
+      "fileName": "Domino_1451FP1_Linux.tar",
+      "fileID": "H8ahuVLgHHNjKLgDz2QmU",
+      "sha256": "b0a63346355ea1d1f2c267aa7c97d7f94068cfe40f25a8bd41491b55be72f097"
+    },
+    {
+      "product": "domlp",
+      "version": "DE-12.0.2",
+      "fileName": "Domino_12.0.2_SLP_German.tar",
+      "fileID": "1zzZ8HoOX7SIHWk0yfp5Z",
+      "sha256": "fd319a28366e4650c31fa3d90004d729d7de48d9230413de9663a9f80d2dfdf9"
+    },
+    {
+      "product": "domlp",
+      "version": "ES-12.0.2",
+      "fileName": "Domino_12.0.2_SLP_Spanish.tar",
+      "fileID": "4emFE7XxB5sO9dwkngCvE",
+      "sha256": "33b6fc214c1c6f92e5463c8d6ee91447de6b07a592478838e3e62d5aee39778a"
+    },
+    {
+      "product": "domlp",
+      "version": "FR-12.0.2",
+      "fileName": "Domino_12.0.2_SLP_French.tar",
+      "fileID": "V65caqowSyeZXVIN24Vhl",
+      "sha256": "f3766413c3f43d3054e62a5db318dcfa21d1168627071530df99a74827cea615"
+    },
+    {
+      "product": "domlp",
+      "version": "IT-12.0.2",
+      "fileName": "Domino_12.0.2_SLP_Italian.tar",
+      "fileID": "tfrystbVMuTEVO8n1LFNh",
+      "sha256": "c5f83c58f4be5d173247415665db43e28d65b1744dbcfeba46faf43d8ed3645a"
+    },
+    {
+      "product": "domlp",
+      "version": "NL-12.0.2",
+      "fileName": "Domino_12.0.2_SLP_Dutch.tar",
+      "fileID": "CwSOfGLpnAY3JQ7YZvJ8B",
+      "sha256": "fe1c9e50e4949653497879bb91507b6992d053e7e6e69e67d379ebbcb97cc311"
+    },
+    {
+      "product": "domlp",
+      "version": "JA-12.0.2",
+      "fileName": "Domino_12.0.2_SLP_Japanese.tar",
+      "fileID": "JC9aZuCbv4Kv49SHMMRxn",
+      "sha256": "feff5b7499617b42b90e56084b982483347e1b10f45c5903e0c7419a4de6b304"
+    },
+    {
+      "product": "domlp",
+      "version": "DE-14.0",
+      "fileName": "Domino_14.0_SLP_German.tar",
+      "fileID": "ivb0X5ycLbzPkluZz9tVV",
+      "sha256": "ef0ab56bdfcc696b0e9aec509340045c288459981ce06f92bccd3a69aac15116"
+    },
+    {
+      "product": "domlp",
+      "version": "IT-14.0",
+      "fileName": "Domino_14.0_SLP_Italian.tar",
+      "fileID": "X420i8tnVfmey6E3FkrZL",
+      "sha256": "9935133402d501add5aadb5af13a825caf1cd688fb7bd989a1816733f4aaddb3"
+    },
+    {
+      "product": "domlp",
+      "version": "ES-14.0",
+      "fileName": "Domino_14.0_SLP_Spanish.tar",
+      "fileID": "2msMVeq770EqW5TrtFmdb",
+      "sha256": "cd9d73fe6a0d029631dbbcdc7472a3ea81b37d684c64aa7974e6571d4fefa012"
+    },
+    {
+      "product": "domlp",
+      "version": "FR-14.0",
+      "fileName": "Domino_14.0_SLP_French.tar",
+      "fileID": "hiDHbjMm9MY7Q4GgRuWkQ",
+      "sha256": "5ff2c032728c3779161e5da0fe9bbf81506b57b767f7b6bfd1c31f1532827345"
+    },
+    {
+      "product": "domlp",
+      "version": "NL-14.0",
+      "fileName": "Domino_14.0_SLP_Dutch.tar",
+      "fileID": "Tt87alBmRMLM4qF8GCfdS",
+      "sha256": "a203e6424fc58ff62a31221639f023304c11b69825104595816d6fbba7a2104c"
+    },
+    {
+      "product": "domlp",
+      "version": "JA-14.0",
+      "fileName": "Domino_14.0_SLP_Japanese.tar",
+      "fileID": "zSaudKU4SpV6HJIqdHm4N",
+      "sha256": "2c3df5b4b73d0f5699d36dd4788b2c134f8887c814113ed520e21fdb11a05b28"
+    },
+    {
+      "product": "domlp",
+      "version": "DE-14.5",
+      "fileName": "Domino_14.5_SLP_German.tar",
+      "fileID": "rQebdARkYNPCGdDYa0u3s",
+      "sha256": "a6fde76bf43dc415426f9dbba561b3d9b8b33b2ac0df19b8408d54c358d66e38"
+    },
+    {
+      "product": "domlp",
+      "version": "IT-14.5",
+      "fileName": "Domino_14.5_SLP_Italian.tar",
+      "fileID": "L6aMTKnveOZ0YEhvzM3cY",
+      "sha256": "a8d1ff4aaee7e0f4b6140a975e96db1ccfca134a8a6c75407e79a8f51968497d"
+    },
+    {
+      "product": "domlp",
+      "version": "ES-14.5",
+      "fileName": "Domino_14.5_SLP_Spanish.tar",
+      "fileID": "GI6vyItu1XyHyAfaUJHKu",
+      "sha256": "e2dee14da04ff8f6b928fc41f032be27c6e690316015ea6c85a615af4fce9e97"
+    },
+    {
+      "product": "domlp",
+      "version": "FR-14.5",
+      "fileName": "Domino_14.5_SLP_French.tar",
+      "fileID": "4IKx2Jzd7BnRMqcwDfGC8",
+      "sha256": "304c1b4e250536edc3d246eb1bd5410b79d4db4fb5a2f4d30282c5618e65f6f8"
+    },
+    {
+      "product": "domlp",
+      "version": "NL-14.5",
+      "fileName": "Domino_14.5_SLP_Dutch.tar",
+      "fileID": "XwBvigfcjVKaBNqFL5his",
+      "sha256": "aa82dfd6045f4d5a77378ebb4c2288d90476abe0845b2660501a7a573ecfb44d"
+    },
+    {
+      "product": "domlp",
+      "version": "JA-14.5",
+      "fileName": "Domino_14.5_SLP_Japanese.tar",
+      "fileID": "nemOtKtjS99JUwzsMY90l",
+      "sha256": "237059f27f7f7740486bc81da4ce2f4c1d3a2a0ec7661e79c3005e09e56f4525"
+    },
+    {
+      "product": "domlp",
+      "version": "DE-14.5.1",
+      "fileName": "Domino_14.5.1_SLP_German.tar",
+      "fileID": "1PrVNdxWDbBePiKS6Losy",
+      "sha256": "d12e41b729b7c7c9c7aa26012040c3b0997eabc19f7fcf284673431db399d928"
+    },
+    {
+      "product": "domlp",
+      "version": "IT-14.5.1",
+      "fileName": "Domino_14.5.1_SLP_Italian.tar",
+      "fileID": "EPFN5euEmtixwiQFRKtSu",
+      "sha256": "dc3098fb4656448d7e66e7aa59658b51cb4530956963b81121ddda56148e32bf"
+    },
+    {
+      "product": "domlp",
+      "version": "ES-14.5.1",
+      "fileName": "Domino_14.5.1_SLP_Spanish.tar",
+      "fileID": "zHnnfkEaL6LBxNOyP8ALx",
+      "sha256": "7afa4eea6d8b699370cd98a854c094ef7ccffa49478d565dde952295de68342b"
+    },
+    {
+      "product": "domlp",
+      "version": "FR-14.5.1",
+      "fileName": "Domino_14.5.1_SLP_French.tar",
+      "fileID": "hyiHbSPvu2xu5FG4P5rr5",
+      "sha256": "f8984645038ea0e9eb4474dd9afbca49a7fba9ed955c94e28fb74155d1a821ba"
+    },
+    {
+      "product": "domlp",
+      "version": "NL-14.5.1",
+      "fileName": "Domino_14.5.1_SLP_Dutch.tar",
+      "fileID": "ncXoAbrb1fNq2ORi62oiH",
+      "sha256": "475d04fdbd4ae08c2c7b06e9a3759a4f45f6054fe75940a1f31fe42146b5fe74"
+    },
+    {
+      "product": "domlp",
+      "version": "JA-14.5.1",
+      "fileName": "Domino_14.5.1_SLP_Japanese.tar",
+      "fileID": "abZAexk2WXWe4WWRmG48M",
+      "sha256": "35027ffb3587d44229135bba2aa9719d8f9efdadb11587591571881cabee0cca"
+    },
+    {
+      "product": "traveler",
+      "version": "14.0FP1",
+      "fileName": "Traveler_14.0.0FP1_Linux_ML.tar.gz",
+      "fileID": "zXO2cxMi2AjyXyCRQdnL8",
+      "sha256": "080af5bc897ba058fa8ac04b36b32521648c4342ae40dd5bc80e86d85b97f87d"
+    },
+    {
+      "product": "traveler",
+      "version": "14.0FP2",
+      "fileName": "Traveler_14.0.0FP2_Linux_ML.tar.gz",
+      "fileID": "gllJW1oKmNp0L0G6FcW1B",
+      "sha256": "4487e5f21960965e3d9a760fbbbed3b8ee5cf323513393bb2f5ec48c16026dee"
+    },
+    {
+      "product": "traveler",
+      "version": "14.5",
+      "fileName": "Traveler_14.5_Linux_ML.tar.gz",
+      "fileID": "TsbeLGGLmoRmRxKuI3vzS",
+      "sha256": "85a57624da2c60e1b932fcce73dc9ff50ecb05f5579552ff871b55179890226e"
+    },
+    {
+      "product": "traveler",
+      "version": "14.5.1",
+      "fileName": "Traveler_14.5.1_Linux_ML.tar.gz",
+      "altFileName": "Traveler_14.5.1_Linux_ML.tar",
+      "fileID": "CiQ3KYLqQ1tmf9njMJr2q",
+      "sha256": "d320413e2c1783cd48b7b5aa3cb46979bd95c6061150d078f9b2dce248aa12c4"
+    },
+    {
+      "product": "traveler",
+      "version": "14.5.1FP2",
+      "fileName": "Traveler_14.5.1FP2_Linux_ML.tar.gz",
+      "fileID": "0fpcSoElBFAwJdF6LSiDt",
+      "sha256": "506561a433ca5eebf1bebe3d0fb819d6c623623c1a61bf82c670a4e1743a1260"
+    },
+    {
+      "product": "leap",
+      "version": "1.1.8",
+      "fileName": "hcl.dleap-1.1.8.25.zip",
+      "fileID": "UFpbnsVJlLnTGi0dsRzA4",
+      "sha256": "63692f7917f2a3723a7f353454fe13ba208b43aa9394f7a5f474b059c968060a"
+    },
+    {
+      "product": "leap",
+      "version": "1.1.9",
+      "fileName": "hcl.dleap-1.1.9.36.zip",
+      "fileID": "DdLdSxNzncwZO8gX88TFz",
+      "sha256": "cf30726e3df0edaefd0a6b389832373884a75f27605ae2f3e7b69cab8ed28238"
+    },
+    {
+      "product": "leap",
+      "version": "1.1.10",
+      "fileName": "hcl.dleap-1.1.10.14.zip",
+      "fileID": "oE265POXd9pS8kW7nH80O",
+      "sha256": "bae602de4782b2527015d038f9763960c208aa01600beb9a83cf00da8a618fbf"
+    },
+    {
+      "product": "leap",
+      "version": "1.1.11",
+      "fileName": "hcl.dleap-1.1.11.34.zip",
+      "fileID": "MPb4AvMJfh8nvmfkPsyDr",
+      "sha256": "895dfdf9e6f4ce446c8eca4bb19080b75548486d06bde98a30841cd2dc5b89f0"
+    },
+    {
+      "product": "leap",
+      "version": "1.1.12",
+      "fileName": "hcl.dleap-1.1.12.23.zip",
+      "fileID": "MtQjh1vkXJG0tI6lqAe0f",
+      "sha256": "a7b3afba0c980e692fc8aadd9301ba9481adc39377f093ff237399d1409723cd"
+    },
+    {
+      "product": "verse",
+      "version": "3.2.5",
+      "fileName": "HCL_Verse_3.2.5.zip",
+      "fileID": "UIB5y25KITZ2nj4smeDah",
+      "sha256": "4a882795b5beae1e9dc7610b9f0a860e57e55839b1568db1e7eecf27cc2f18b6"
+    },
+    {
+      "product": "verse",
+      "version": "3.2.6",
+      "fileName": "HCL_Verse_3.2.6.zip",
+      "fileID": "SPkmaB2yaJRkOgCA53REk",
+      "sha256": "856455adfa5e9437de15179ca7e487602e661f0b2f8f9a21afccf0a98d077dfc"
+    },
+    {
+      "product": "verse",
+      "version": "3.2.6IF1",
+      "fileName": "HCL_Verse_3.2.6_IF1.zip",
+      "fileID": "Kx85zmzovpO5NPZ0QCSX4",
+      "sha256": "574bc7dfe78ddbd94a3c922c469f4f6f224746dc5e1d774f447fede2fb055fde"
+    },
+    {
+      "product": "verse",
+      "version": "3.2.7",
+      "fileName": "HCL_Verse_3.2.7.zip",
+      "fileID": "N4nBwiQXD9WFiErsdidP0",
+      "sha256": "e957054789333893b8fa3cbb8e4b30a79bf6b0a43ca633cc28b40a8da20d9f59"
+    },
+    {
+      "product": "verse",
+      "version": "3.2.8",
+      "fileName": "HCL_Verse_3.2.8.zip",
+      "fileID": "G7eUGPthQOjLpjrAqDS1C",
+      "sha256": "bbcf6bcbacb48170051b2f3cd9d3068d36804ddb66db987f3500a59395c1810c"
+    },
+    {
+      "product": "capi",
+      "version": "12.0.2",
+      "fileName": "CAPIToolkit_1202_MP.zip",
+      "fileID": "aZyOpGR0hXuO6HThl8DdJ",
+      "sha256": "10ef46a999d4da73a1e1f3b1e2a5a7268c2011fdb1dff557f3fc7536a52d8fd3"
+    },
+    {
+      "product": "capi",
+      "version": "14.0",
+      "fileName": "CAPIToolkit_1400_Linux.zip",
+      "fileID": "zpJqVq44zayvOhEsiGbKq",
+      "sha256": "02fc99bd6e0233352756fbf217413bac3088a5eb3698675616a5c412624fb176"
+    },
+    {
+      "product": "capi",
+      "version": "14.5",
+      "fileName": "CAPIToolkit_1450_Linux.zip",
+      "fileID": "UmQqKopjLqLUTKSppwZhW",
+      "sha256": "46f04a287a33eb4f648c6da3f881d2ede153dba18ea49969802c0eaeaac5e8f8"
+    },
+    {
+      "product": "capi",
+      "version": "14.5.1",
+      "fileName": "CAPIToolkit_1451_Linux.zip",
+      "fileID": "SQWcTcqG5wI1cwsm57B2i",
+      "sha256": "6728c25e3785df067e1547a9b5dc6f4d701ef1fc6759fc8ca16dd82ddbb3f82e"
+    },
+    {
+      "product": "borg",
+      "version": "1.2.7",
+      "fileName": "borg-linuxnew64-1.2.7",
+      "url": "https://github.com/borgbackup/borg/releases/download/1.2.7/borg-linuxnew64",
+      "sha256": "d8d3313ebaf48ba135001b7f230b494259f112e56adf0d5f952af999742e1190"
+    },
+    {
+      "product": "borg",
+      "version": "1.2.8",
+      "fileName": "borg-linuxnew64-1.2.8",
+      "url": "https://github.com/borgbackup/borg/releases/download/1.2.8/borg-linuxnew64",
+      "sha256": "85847a2ceb27d4a6c0ca0c0fb92d31bb2c1fcf6c77df1b2275b3f6f161d3571c"
+    },
+    {
+      "product": "borg",
+      "version": "1.4.1",
+      "fileName": "borg-linux-glibc231",
+      "url": "https://github.com/borgbackup/borg/releases/download/1.4.1/borg-linux-glibc231",
+      "sha256": "814c5b6f5e877366aaa790494a79be7a1eeced7e7fa659aaac429cf613276ab8"
+    },
+    {
+      "product": "domborg",
+      "version": "0.9.6",
+      "fileName": "nshborg-0.9.6",
+      "url": "https://github.com/nashcom/domino-borg/releases/download/v0.9.6/nshborg-0.9.6",
+      "sha256": "14d3ad2bf44e95c1354dc01a5e1d73a2936902b6ba3e0df9fe7149a320abd1d8"
+    },
+    {
+      "product": "domborg",
+      "version": "0.9.7",
+      "fileName": "nshborg-0.9.7",
+      "url": "https://github.com/nashcom/domino-borg/releases/download/v0.9.7/nshborg-0.9.7",
+      "sha256": "24362f931d6ca438e3332d745be38dd11d6092579315ecb8c988199a69a696b3"
+    },
+    {
+      "product": "tika",
+      "version": "3.3.2",
+      "fileName": "tika-server-standard-3.3.2.jar",
+      "url": "https://dlcdn.apache.org/tika/3.3.2/tika-server-standard-3.3.2.jar",
+      "sha256": "cdbe7fde72583dec8528f9c0ed962cacb7f6624f9900b1f733df638410f77540"
+    },
+    {
+      "product": "tika",
+      "version": "3.3.3",
+      "fileName": "tika-server-standard-3.3.3.jar",
+      "url": "https://dlcdn.apache.org/tika/3.3.3/tika-server-standard-3.3.3.jar",
+      "sha256": "4559c1fa6ca08390a800036438607e31a6763aba0ea11b928c3fce72315ecf0f"
+    },
+    {
+      "product": "safelinx",
+      "version": "1.4.4",
+      "fileName": "HCL-SafeLinx-144-x86_64.tar.gz",
+      "fileID": "hB1BQWbFAax9aa9soPcCj",
+      "sha256": "957b57a7a7349ea61e838c738002edcd63f47489c68512fb499da003d19c899c"
+    },
+    {
+      "product": "safelinx",
+      "version": "1.4.5",
+      "fileName": "HCL-SafeLinx-1450-x86_64.tar.gz",
+      "fileID": "jga3pZOAVCOYeYZRsMOYp",
+      "sha256": "3264ff1591748e2411c4564659173d3f60da013b4021079827a25b2cd3a52f20"
+    },
+    {
+      "product": "safelinx",
+      "version": "1.4.5fp1",
+      "fileName": "HCL-SafeLinx-1451-x86_64.tar.gz",
+      "fileID": "JcL119MxKzMi4M0XzafQZ",
+      "sha256": "c631fea4724b3cabd8dc1849384d2c067b37fc6347497ead5b33f7568bb52594"
+    },
+    {
+      "product": "nomadweb",
+      "version": "1.0.21",
+      "fileName": "HCL_Nomad_web_1.0.21_for_HCL_SafeLinx.zip",
+      "fileID": "bljvmkQG3F6uUvAF6kC28",
+      "sha256": "548438f4947fea6aa56773082c62e4c49b77bec8e86c486d3c062ea6d97d5a01"
+    },
+    {
+      "product": "nomadweb",
+      "version": "1.0.22",
+      "fileName": "HCL_Nomad_web_1.0.22_for_HCL_SafeLinx.zip",
+      "fileID": "qiQvaoUAdfO04NuEKX6Bf",
+      "sha256": "55bf65805b913e901dc644558dbb05edef26741b5150367097a64218f9a21bfd"
+    },
+    {
+      "product": "nomad",
+      "version": "1.0.18",
+      "fileName": "HCL_Nomad_server_1.0.18_linux.tar.gz",
+      "fileID": "IRzJvYQTzeL8uUGkqkeuR",
+      "sha256": "1150e20d3ecd9845a370937c7cbdd3642c7144d1e3595164e4654bc06156ae8d"
+    },
+    {
+      "product": "nomad",
+      "version": "1.0.19",
+      "fileName": "HCL_Nomad_server_1.0.19_linux.tar.gz",
+      "fileID": "QDMrocRSzv0KU6cHlQr2Y",
+      "sha256": "439cd1898cad70b268b54fa39bb81cbd0744adc0a2a980eae027541cac412aa8"
+    },
+    {
+      "product": "nomad",
+      "version": "1.0.19IF1",
+      "fileName": "HCL_Nomad_server_1.0.19-IF1_linux.tar.gz",
+      "fileID": "K8FdwgFWGdqjpgGWIRaMJ",
+      "sha256": "4a48069afd9e4273512db070ec35e80904fc941507086509ddbde2c6ffe54dae"
+    },
+    {
+      "product": "nomad",
+      "version": "1.0.20",
+      "fileName": "HCL_Nomad_server_1.0.20_linux.tar.gz",
+      "fileID": "s2q7CYHVSCT5H97nouYo7",
+      "sha256": "be686838eadf2f7c10477870c49b310733a8d46711aa3d59ee7040b29c3beb1f"
+    },
+    {
+      "product": "nomad",
+      "version": "1.0.21",
+      "fileName": "HCL_Nomad_server_1.0.21_linux.tar.gz",
+      "fileID": "WADaBmyLUSSOJK5mAaYJn",
+      "sha256": "e33f769128b8bc54160a9a05ab6d21096601b7c49d48a69a2f166af8fba4c468"
+    },
+    {
+      "product": "nomad",
+      "version": "1.0.22",
+      "fileName": "HCL_Nomad_server_1.0.22_linux.tar.gz",
+      "fileID": "MwH1K4CoKG86jY9eJCW0d",
+      "sha256": "cbbb7186b4229ff797ee75c4016cb168262aa3f26180a5fa0b3a031802094957"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.5-12",
+      "fileName": "Domino_REST_API_V1.1.5_R12_Installer.tar.gz",
+      "fileID": "gvFpyxu8dXICSrZSMUCIu",
+      "sha256": "b942df7f78a03c4e63cceeacb8161871af91f300261cd3586b1a69748e4d9ac5"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.5-14",
+      "fileName": "Domino_REST_API_V1.1.5_R14_Installer.tar.gz",
+      "fileID": "M5yDZACCTIz6QZv5OkWJf",
+      "sha256": "e535bb886645b7cbb6e1164f164d1a6cba69e4432620d656dbbbf1be886bb513"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.5-14.5",
+      "fileName": "Domino_REST_API_V1.1.5_R14.5_Installer.tar.gz",
+      "fileID": "FTdWws5p26FXoaqydkaV3",
+      "sha256": "0077007ff74bdaaa58ac8f5fe49859d287b8ab1bd6d380ea5faf41d20fe57e5b"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.6-12",
+      "fileName": "Domino_REST_API_V1.1.6_R12_Installer.tar.gz",
+      "fileID": "x0zd2Ym0hZQwKAnTOiGjN",
+      "sha256": "b4ef8beb26df5b029275ce28e6466ad3d04c281ed7efbb078af0bd651fba2e69"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.6-14",
+      "fileName": "Domino_REST_API_V1.1.6_R14_Installer.tar.gz",
+      "fileID": "lSR9dZ5xWcaCmMwmT3U1x",
+      "sha256": "a2f2122e95c6b7b80a8bea21434045054182b2ae5cc83ca3660165890961028b"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.6-14.5",
+      "fileName": "Domino_REST_API_V1.1.6_R14.5_Installer.tar.gz",
+      "fileID": "fw77YdTNlSUgtGRAxOM1j",
+      "sha256": "e55bb7b7289a1c9118169bd6a09060bea1adc4f056601a38ab54dc9ead4ec5e2"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.7-12",
+      "fileName": "Domino_REST_API_V1.1.7_R12_Installer.tar.gz",
+      "fileID": "IuDO4J8wetvcDJPbHEAQV",
+      "sha256": "0cda800592afea81b58b331ac1ab0e1cff7f04fa9e3bad050e64e7a156fe5295"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.7-14",
+      "fileName": "Domino_REST_API_V1.1.7_R14_Installer.tar.gz",
+      "fileID": "PTU0k87a0A1vye1NkcMww",
+      "sha256": "16cb1901ded46f81d30de8ec563136439a495a3d51735f5ead9f36be002d0120"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.7-14.5",
+      "fileName": "Domino_REST_API_V1.1.7_R14.5_Installer.tar.gz",
+      "fileID": "5a2jDImLV5gXbrWQpaXjB",
+      "sha256": "164834381d1d47771bd442c3b14055d83d937b65c0143d6deb1e2909a8577bac"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.8-12",
+      "fileName": "Domino_REST_API_V1.1.8_R12_Installer.tar.gz",
+      "fileID": "Kl6i0uixSZoQZPQcN41Dt",
+      "sha256": "3e1496695631b3d6a416aa63c7c0bc16b5056a570eff8992ada9294ce4305a00"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.8-14",
+      "fileName": "Domino_REST_API_V1.1.8_R14_Installer.tar.gz",
+      "fileID": "eFn2Jz2HsLOszoQ0KyQcv",
+      "sha256": "8ba56d52a8c85d817a0a272c0a62f2c7d8d5c7244d3f225c445a6b4b0e2a338f"
+    },
+    {
+      "product": "domrestapi",
+      "version": "1.1.8-14.5",
+      "fileName": "Domino_REST_API_V1.1.8_R14.5_Installer.tar.gz",
+      "fileID": "xV75VCiICn5cGfyHRTRpp",
+      "sha256": "3a52b259f45d90cffd1bb5502b920f0869f6771f2134510a9607706097b32f81"
+    },
+    {
+      "product": "daostune",
+      "version": "2.0",
+      "fileName": "daostune",
+      "fileID": "vwWWuh6yyudOuRjutaHnW",
+      "sha256": "4b9e7af34f3cbba9a699b4288e0e10088659c5b271b0abb58907630736107793"
+    },
+    {
+      "product": "domiq",
+      "version": "14.5",
+      "fileName": "LlamaServerforDominoIQ_080525_Linux.zip",
+      "fileID": "fl51IpNNWMLhcVqCVG89l",
+      "sha256": "3021f0149e7f10e8f9fcf96f9732326979d89952b96b62f209a3394f38e60477"
+    },
+    {
+      "product": "domiq",
+      "version": "14.5.1",
+      "fileName": "LlamaServerforDominoIQ_030426_Linux.zip",
+      "fileID": "8pXCsZ4b6dKPMNQSzLZ92",
+      "sha256": "78f2386c2731964bbe79337086679e74f5c304e3b81e579c7caf9df309c973e9"
+    },
+    {
+      "product": "domiq",
+      "version": "14.5.1FP1",
+      "fileName": "lamaServerforDominoIQ_061726_Linux.zip",
+      "fileID": "6MDWN8QLQHtOSiRyLHunj",
+      "sha256": "a20ec9f9d6967da9a618fda000aa965c163632803672deff9d56d07a34aa52a7"
+    },
+    {
+      "product": "node_exporter",
+      "version": "1.10.2",
+      "fileName": "node_exporter-1.10.2.linux-amd64.tar.gz",
+      "url": "https://github.com/prometheus/node_exporter/releases/download/v1.10.2/node_exporter-1.10.2.linux-amd64.tar.gz",
+      "sha256": "c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b"
+    },
+    {
+      "product": "node_exporter",
+      "version": "1.11.1",
+      "fileName": "node_exporter-1.11.1.linux-amd64.tar.gz",
+      "url": "https://github.com/prometheus/node_exporter/releases/download/v1.11.1/node_exporter-1.11.1.linux-amd64.tar.gz",
+      "sha256": "9f5ea48e5bc7b656f8a91a32e7d7deb89f70f73dabd0d974418aca15f37d6810"
+    },
+    {
+      "product": "node_exporter",
+      "version": "1.12.1",
+      "fileName": "node_exporter-1.12.1.linux-amd64.tar.gz",
+      "url": "https://github.com/prometheus/node_exporter/releases/download/v1.12.1/node_exporter-1.12.1.linux-amd64.tar.gz",
+      "sha256": "b51d8a76aa2a9156a55d501aca6276fae09e262259a5e4e831d2c2222f084e63"
+    },
+    {
+      "product": "alloy",
+      "version": "1.12.2",
+      "fileName": "alloy-linux-amd64.zip",
+      "url": "https://github.com/grafana/alloy/releases/download/v1.12.2/alloy-linux-amd64.zip",
+      "sha256": "7d12882f9c270804beeae3d519e995a1fcff18b7f50d6c5894438df0c799763a"
+    },
+    {
+      "product": "domprom",
+      "version": "1.0.8",
+      "fileName": "domprom-1.0.8-linux-amd64.taz",
+      "url": "https://github.com/nashcom/domino-grafana/releases/download/v1.0.8/domprom-1.0.8-linux-amd64.taz",
+      "sha256": "08c9e58c36e1c5ef4b1f07653ce80b479beb8bccecb907eff51e87caedec50f8"
+    },
+    {
+      "product": "domfwd",
+      "version": "1.0.2",
+      "fileName": "domfwd-1.0.2-linux-amd64.taz",
+      "url": "https://nashcom.de/software/domfwd-1.0.2-linux-amd64.taz",
+      "sha256": "3a8abfcbc8ee662e9f88b1f1ba5f7b1d7182b04ad8a15d04a1656696005d4375"
+    },
+    {
+      "product": "iqsuite",
+      "version": "27.1.1",
+      "fileName": "iQ.Suite-27.1.1.10939-Linux-Domino14-64bit.tar.gz",
+      "sha256": "998c5cfb498ae5b8036a2a4d44aacfc5d94006559c3e247a1e83b8c5c0f57729"
+    },
+    {
+      "product": "iqsuite",
+      "version": "28.1",
+      "fileName": "iQ.Suite-28.1-Linux-Domino14-64-Bit.tar.gz",
+      "sha256": "442739a02b15a06705d6b0f3749ec26c923c4f710d0b1348fd6b6f3e40da88a6"
+    },
+    {
+      "product": "iqsuite",
+      "version": "28.3.1",
+      "fileName": "iQ.Suite-28.3.1.11471-Linux-Domino14-64bit.tar.gz",
+      "sha256": "666f1d23f49ac3f51df933616709216a22ff64d5f8aeb7e907dc7e300cecbdbb"
+    },
+    {
+      "product": "mysql-jdbc",
+      "version": "9.4.0",
+      "fileName": "mysql-connector-j-9.4.0.tar.gz",
+      "url": "https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-9.4.0.tar.gz",
+      "sha256": "83d76179dc59d4aa0035ad2f7ef8c6a0e8c43a169dd0c2bf808feb6ed83fe4f2"
+    },
+    {
+      "product": "mssql-jdbc",
+      "version": "13.2.1",
+      "fileName": "sqljdbc_13.2.1.0_enu.tar.gz",
+      "url": "https://download.microsoft.com/download/b66307a5-11c6-42c8-a039-5c4646f6f685/sqljdbc_13.2.1.0_enu.tar.gz",
+      "sha256": "1b57f8cfbad16a523f833fc813264fe9219554814f04cd35d15fba60aadc079c"
+    },
+    {
+      "product": "postgresql-jdbc",
+      "version": "42.7.8",
+      "fileName": "postgresql-42.7.8.jar",
+      "url": "https://jdbc.postgresql.org/download/postgresql-42.7.8.jar",
+      "sha256": "2a32a9dcbc42d67a50ad3a0de5efd102c8d2be46720045f2cbd6689f160ab7c7"
+    },
+    {
+      "product": "postgresql-jdbc",
+      "version": "42.7.13",
+      "fileName": "postgresql-42.7.13.jar",
+      "url": "https://jdbc.postgresql.org/download/postgresql-42.7.13.jar",
+      "sha256": "6e0e4cc2d8cae902084f8a2b18728b073a6fd9d1f87c9d8bff8f298c18185b93"
+    },
+    {
+      "product": "mariadb-jdbc",
+      "version": "3.5.7",
+      "fileName": "mariadb-java-client-3.5.7.jar",
+      "url": "https://dlm.mariadb.com/4550269/Connectors/java/connector-java-3.5.7/mariadb-java-client-3.5.7.jar",
+      "sha256": "07bb1229dc184f3313a5aef4c5a6b3207c8dbaa09db4a26814c936f004b4c526"
+    },
+    {
+      "product": "nshmailx",
+      "version": "1.1.0",
+      "fileName": "nshmailx-1.1.0",
+      "url": "https://github.com/nashcom/nshmailx/releases/download/v1.1.0/nshmailx-1.1.0",
+      "sha256": "66f1e7498b43c5dc77577175e278ee5a04383687e6a66eabb9aac515041dd659"
+    },
+    {
+      "product": "nshmailx",
+      "version": "1.2.6",
+      "fileName": "nshmailx-1.2.6",
+      "url": "https://github.com/nashcom/nshmailx/releases/download/v1.2.6/nshmailx-1.2.6",
+      "sha256": "fa4618508c4fce52d8b12629984f7136baab5781c48d9a3f9bd62662f5aba61a"
+    }
+  ]
+}
