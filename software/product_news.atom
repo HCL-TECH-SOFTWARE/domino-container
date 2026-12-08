@@ -10,22 +10,22 @@
     <id>urn:software-news:domino-latest-14.5.1FP2-14.5.1FP1</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
     <updated>2026-12-08T15:10:55Z</updated>
-    <content type="text">domino: 14.5.1FP1</content>
+    <content type="html">domino: 14.5.1FP1</content>
   </entry>
   <entry>
     <title>domino 14.5.1FP2</title>
     <id>urn:software-news:domino-latest-14.5.1FP1-14.5.1FP2</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
     <updated>2026-12-08T13:42:29Z</updated>
-    <content type="text">domino: 14.5.1FP2</content>
+    <content type="html">domino: 14.5.1FP2</content>
   </entry>
   <entry>
     <title>nomad 1.0.22, nomadweb 1.0.22, safelinx 1.4.5fp1</title>
     <id>urn:software-news:safelinx-latest-1.4.5-1.4.5fp1%2Cnomadweb-latest-1.0.21-1.0.22%2Cnomad-latest-1.0.21-1.0.22</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
     <updated>2026-12-04T18:35:31Z</updated>
-    <content type="text">safelinx: 1.4.5fp1
-nomadweb: 1.0.22
+    <content type="html">safelinx: 1.4.5fp1&lt;br/&gt;
+nomadweb: 1.0.22&lt;br/&gt;
 nomad: 1.0.22</content>
   </entry>
   <entry>
@@ -33,14 +33,14 @@ nomad: 1.0.22</content>
     <id>urn:software-news:verse-latest-3.2.7-3.2.8</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
     <updated>2026-11-19T12:13:26Z</updated>
-    <content type="text">verse: 3.2.8</content>
+    <content type="html">verse: 3.2.8</content>
   </entry>
   <entry>
     <title>traveler 14.5.1FP2</title>
     <id>urn:software-news:traveler-latest-14.5.1FP1-14.5.1FP2%2Ctraveler-14.5.1-14.5.1-14.5.1FP2</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
     <updated>2026-11-13T09:21:16Z</updated>
-    <content type="text">traveler: 14.5.1FP2
+    <content type="html">traveler: 14.5.1FP2&lt;br/&gt;
 traveler 14.5.1: 14.5.1FP2</content>
   </entry>
   <entry>
@@ -48,110 +48,22 @@ traveler 14.5.1: 14.5.1FP2</content>
     <id>urn:software-news:tika-latest-3.3.2-3.3.3</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
     <updated>2026-10-31T11:44:45Z</updated>
-    <content type="text">tika: 3.3.3</content>
+    <content type="html">tika: 3.3.3</content>
   </entry>
   <entry>
     <title>leap 1.1.12</title>
     <id>urn:software-news:leap-latest-1.1.11-1.1.12</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
     <updated>2026-10-29T01:19:42Z</updated>
-    <content type="text">leap: 1.1.12</content>
+    <content type="html">leap: 1.1.12</content>
   </entry>
   <entry>
     <title>domrestapi 1.1.8, nomad 1.0.21, nomadweb 1.0.21</title>
     <id>urn:software-news:nomadweb-latest-1.0.19IF1-1.0.21%2Cnomad-latest-1.0.20-1.0.21%2Cdomrestapi-latest-1.1.7-1.1.8</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
     <updated>2026-09-15T20:27:28Z</updated>
-    <content type="text">nomadweb: 1.0.21
-nomad: 1.0.21
+    <content type="html">nomadweb: 1.0.21&lt;br/&gt;
+nomad: 1.0.21&lt;br/&gt;
 domrestapi: 1.1.8</content>
-  </entry>
-  <entry>
-    <title>traveler 14.5.1FP1</title>
-    <id>urn:software-news:traveler-latest-14.5.1-14.5.1FP1</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-08-07T18:17:12Z</updated>
-    <content type="text">traveler: 14.5.1FP1</content>
-  </entry>
-  <entry>
-    <title>postgresql-jdbc 42.7.13</title>
-    <id>urn:software-news:postgresql-jdbc-latest-42.7.8-42.7.13</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-08-03T13:11:31Z</updated>
-    <content type="text">postgresql-jdbc: 42.7.13</content>
-  </entry>
-  <entry>
-    <title>tika 3.3.2</title>
-    <id>urn:software-news:tika-latest-3.3.0-3.3.2</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-07-31T17:10:12Z</updated>
-    <content type="text">tika: 3.3.2</content>
-  </entry>
-  <entry>
-    <title>node_exporter 1.12.1</title>
-    <id>urn:software-news:node_exporter-latest-1.11.1-1.12.1</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-07-31T13:47:09Z</updated>
-    <content type="text">node_exporter: 1.12.1</content>
-  </entry>
-  <entry>
-    <title>domiq 14.5.1FP1, leap 1.1.11</title>
-    <id>urn:software-news:domiq-latest-14.5.1-14.5.1FP1%2Cdomiq-14.5.1-14.5.1-14.5.1FP1%2Cleap-latest-1.1.10-1.1.11</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-07-17T13:29:32Z</updated>
-    <content type="text">domiq: 14.5.1FP1
-domiq 14.5.1: 14.5.1FP1
-leap: 1.1.11</content>
-  </entry>
-  <entry>
-    <title>domino 14.5.1FP1</title>
-    <id>urn:software-news:domino-latest-14.5.1IF1-14.5.1FP1%2Cdomino-14.5.1-14.5.1IF1-14.5.1FP1</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-07-16T20:18:34Z</updated>
-    <content type="text">domino: 14.5.1FP1
-domino 14.5.1: 14.5.1FP1</content>
-  </entry>
-  <entry>
-    <title>iqsuite 28.3.1</title>
-    <id>urn:software-news:iqsuite-latest-28.1-28.3.1</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-06-17T17:45:30Z</updated>
-    <content type="text">iqsuite: 28.3.1</content>
-  </entry>
-  <entry>
-    <title>verse 3.2.7</title>
-    <id>urn:software-news:verse-latest-3.2.6IF1-3.2.7</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-06-11T20:33:49Z</updated>
-    <content type="text">verse: 3.2.7</content>
-  </entry>
-  <entry>
-    <title>nomad 1.0.20</title>
-    <id>urn:software-news:nomad-latest-1.0.19IF1-1.0.20</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-06-11T09:50:11Z</updated>
-    <content type="text">nomad: 1.0.20</content>
-  </entry>
-  <entry>
-    <title>domprom 1.0.8</title>
-    <id>urn:software-news:domprom-latest-1.0.7-1.0.8</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-06-03T19:27:43Z</updated>
-    <content type="text">domprom: 1.0.8</content>
-  </entry>
-  <entry>
-    <title>safelinx 1.4.5</title>
-    <id>urn:software-news:safelinx-latest-1.4.3-1.4.5</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-05-21T20:58:57Z</updated>
-    <content type="text">safelinx: 1.4.5</content>
-  </entry>
-  <entry>
-    <title>domino 14.5.1IF1</title>
-    <id>urn:software-news:domino-latest-14.5.1-14.5.1IF1%2Cdomino-14.5.1-14.5.1-14.5.1IF1</id>
-    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-05-20T16:22:19Z</updated>
-    <content type="text">domino: 14.5.1IF1
-domino 14.5.1: 14.5.1IF1</content>
   </entry>
 </feed>

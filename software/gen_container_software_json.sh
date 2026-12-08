@@ -223,7 +223,8 @@ get_version_changes()
 
 # Write an Atom feed with the new versions of the latest changes.
 # The entry ID is built from the content, so readers don't show an entry twice
-# if its date changes. Without changes (or outside of git) no file is written.
+# if its date changes. Outside of a git repository no file is written.
+# The content is HTML, because feed readers collapse plain line breaks.
 
 write_news_feed()
 {
@@ -234,7 +235,6 @@ write_news_feed()
   fi
 
   # Walk through the history from old to new.
-  # A change which is exactly taken back later is dropped together with the correction.
   # A change which happens again gets a numbered ID, to be shown as new.
   # Removed versions are no news.
   jq --argjson max "$NEWS_MAX" '
@@ -245,13 +245,7 @@ write_news_feed()
         "\($p.product)-\($p.release)-\($p.previousVersion // "")-\($p.version)" as $change
         | .seen[$change] += 1
         | .seen[$change] as $count
-        | ([ .kept | to_entries[]
-             | select(.value.product == $p.product and .value.release == $p.release) | .key ] | last) as $i
-        | if $i != null and $p.previousVersion != null
-             and .kept[$i].previousVersion == $p.version and .kept[$i].version == $p.previousVersion
-          then del(.kept[$i])
-          else .kept += [$p + {id: (if $count > 1 then "\($change)-\($count)" else $change end)}]
-          end)
+        | .kept += [$p + {id: (if $count > 1 then "\($change)-\($count)" else $change end)}])
     | [ .kept | group_by(.step) | reverse[]
         | {publishDateTime: $steps[.[0].step].publishDateTime, product: ., id: (map(.id) | join(",") | @uri)} ]
     | .[:$max]
@@ -277,7 +271,7 @@ write_news_feed()
         "    <id>urn:software-news:\(.id)</id>",
         "    <link href=\"\($link | @html)\"/>",
         "    <updated>\(.publishDateTime | date)</updated>",
-        "    <content type=\"text\">\([.product[] | "\(name): \(.version)"] | join("\n") | @html)</content>",
+        "    <content type=\"html\">\([.product[] | "\(name): \(.version)" | @html] | join("<br/>\n") | @html)</content>",
         "  </entry>" ),
     "</feed>"
   ' "$TEMP_DIR/news.json" > "$NEWS_FILE.tmp"; then
