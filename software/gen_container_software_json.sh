@@ -39,6 +39,12 @@
 #   REPO_PATH           software
 #   CURL_MAX_TIME       60                   (seconds per download)
 #   CHANGES_MAX         40                   (entries of "changes" in the product JSON)
+#   CHANGES_SINCE       20261101             (start of "changes" and the feed, YYYYMMDD[HHMMSS] UTC)
+#   NEWS_FILE           product_news.atom    (Atom feed with the new versions)
+#   NEWS_MAX            20                   (entries of the feed, at most CHANGES_MAX)
+#   NEWS_TITLE          Domino Container software news
+#   NEWS_LINK           web page of the software directory on GitHub
+#   NEWS_ID             permanent ID of the feed
 #
 # Exit codes: 0 = OK
 #             1 = a JSON file could not be generated
@@ -68,6 +74,16 @@ REPO_PATH="${REPO_PATH:-software}"
 
 CURL_MAX_TIME="${CURL_MAX_TIME:-60}"
 CHANGES_MAX="${CHANGES_MAX:-40}"
+
+# Only changes from this time on are listed in "changes" and in the news feed.
+# UTC, YYYYMMDD or YYYYMMDDHHMMSS. Set but empty: the whole history.
+CHANGES_SINCE="${CHANGES_SINCE-20261101}"
+
+NEWS_FILE="${NEWS_FILE:-product_news.atom}"
+NEWS_MAX="${NEWS_MAX:-20}"
+NEWS_TITLE="${NEWS_TITLE:-Domino Container software news}"
+NEWS_LINK="${NEWS_LINK:-https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software}"
+NEWS_ID="${NEWS_ID:-https://github.com/HCL-TECH-SOFTWARE/domino-container/software/product_news.atom}"
 
 # Time of this run, used for files with uncommitted changes
 NOW=$(date -u +%Y%m%d%H%M%S)
@@ -165,6 +181,11 @@ get_version_changes()
       git show "$szCommit:./$VERSION_TXT_FILE" > "$TEMP_DIR/older.txt" 2>/dev/null || continue
     fi
 
+    # Revisions are sorted by date, nothing older is of interest
+    if [ -n "$szNewerDate" ] && [[ "$szNewerDate" < "$CHANGES_SINCE" ]]; then
+      break
+    fi
+
     if [ -n "$szNewerDate" ]; then
       jq -nc --arg date "$szNewerDate" --rawfile old "$TEMP_DIR/older.txt" --rawfile new "$TEMP_DIR/newer.txt" '
         def versions:
@@ -197,6 +218,77 @@ get_version_changes()
   done < "$TEMP_DIR/revisions.txt"
 
   jq -s '.' "$TEMP_DIR/changes.lines" > "$TEMP_DIR/changes.json"
+}
+
+
+# Write an Atom feed with the new versions of the latest changes.
+# The entry ID is built from the content, so readers don't show an entry twice
+# if its date changes. Without changes (or outside of git) no file is written.
+
+write_news_feed()
+{
+  local iCount=
+
+  if [ ! -s "$TEMP_DIR/changes.json" ]; then
+    return 0
+  fi
+
+  # Walk through the history from old to new.
+  # A change which is exactly taken back later is dropped together with the correction.
+  # A change which happens again gets a numbered ID, to be shown as new.
+  # Removed versions are no news.
+  jq --argjson max "$NEWS_MAX" '
+    reverse as $steps
+    | [ $steps | to_entries[] | .key as $step | .value.product[]
+        | select(.version != null) | . + {step: $step} ]
+    | reduce .[] as $p ({kept: [], seen: {}};
+        "\($p.product)-\($p.release)-\($p.previousVersion // "")-\($p.version)" as $change
+        | .seen[$change] += 1
+        | .seen[$change] as $count
+        | ([ .kept | to_entries[]
+             | select(.value.product == $p.product and .value.release == $p.release) | .key ] | last) as $i
+        | if $i != null and $p.previousVersion != null
+             and .kept[$i].previousVersion == $p.version and .kept[$i].version == $p.previousVersion
+          then del(.kept[$i])
+          else .kept += [$p + {id: (if $count > 1 then "\($change)-\($count)" else $change end)}]
+          end)
+    | [ .kept | group_by(.step) | reverse[]
+        | {publishDateTime: $steps[.[0].step].publishDateTime, product: ., id: (map(.id) | join(",") | @uri)} ]
+    | .[:$max]
+  ' "$TEMP_DIR/changes.json" > "$TEMP_DIR/news.json" || return 1
+
+  iCount=$(jq 'length' "$TEMP_DIR/news.json" | tr -d '\r')
+
+  # A feed without entries is written too, so the address always answers
+  if ! jq -r --arg title "$NEWS_TITLE" --arg link "$NEWS_LINK" --arg id "$NEWS_ID" --arg empty "${CHANGES_SINCE:-$NOW}" '
+    def date: "\(.[0:4])-\(.[4:6])-\(.[6:8])T\(.[8:10]):\(.[10:12]):\(.[12:14])Z";
+    def name: if .release == "latest" then .product else "\(.product) \(.release)" end;
+
+    "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+    "<feed xmlns=\"http://www.w3.org/2005/Atom\">",
+    "  <title>\($title | @html)</title>",
+    "  <id>\($id | @html)</id>",
+    "  <link href=\"\($link | @html)\"/>",
+    "  <updated>\(.[0].publishDateTime // $empty | date)</updated>",
+    "  <author><name>\($title | @html)</name></author>",
+    ( .[]
+      | "  <entry>",
+        "    <title>\([.product[] | "\(.product) \(.version)"] | unique | join(", ") | @html)</title>",
+        "    <id>urn:software-news:\(.id)</id>",
+        "    <link href=\"\($link | @html)\"/>",
+        "    <updated>\(.publishDateTime | date)</updated>",
+        "    <content type=\"text\">\([.product[] | "\(name): \(.version)"] | join("\n") | @html)</content>",
+        "  </entry>" ),
+    "</feed>"
+  ' "$TEMP_DIR/news.json" > "$NEWS_FILE.tmp"; then
+    add_issue "$NEWS_FILE: cannot be written"
+    GENERATE_FAILED=1
+    rm -f "$NEWS_FILE.tmp"
+    return 1
+  fi
+
+  mv -f "$NEWS_FILE.tmp" "$NEWS_FILE"
+  printf '  %-28s %4s entries\n' "$NEWS_FILE" "$iCount" >> "$GENERATED_FILE"
 }
 
 
@@ -321,6 +413,10 @@ txt_to_json()
 
   mv -f "$szJsonFile.tmp" "$szJsonFile"
   printf '  %-28s %4s entries\n' "$szJsonFile" "$(jq '.entries | length' "$szParsed" | tr -d '\r')" >> "$GENERATED_FILE"
+
+  if [ "$szKey" = "product" ]; then
+    write_news_feed
+  fi
 }
 
 
@@ -530,6 +626,18 @@ done
 cd "$TXT_DIR" || exit 1
 
 check_tools || exit 1
+
+# Normalize to YYYYMMDDHHMMSS
+if [ -n "$CHANGES_SINCE" ]; then
+  if ! [[ "$CHANGES_SINCE" =~ ^[0-9]{8}([0-9]{6})?$ ]]; then
+    echo "Invalid CHANGES_SINCE, expected YYYYMMDD or YYYYMMDDHHMMSS: $CHANGES_SINCE" >&2
+    exit 1
+  fi
+
+  if [ "${#CHANGES_SINCE}" = "8" ]; then
+    CHANGES_SINCE="${CHANGES_SINCE}000000"
+  fi
+fi
 
 TEMP_DIR=$(mktemp -d) || exit 1
 trap 'rm -rf "$TEMP_DIR"' EXIT

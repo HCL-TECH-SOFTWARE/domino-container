@@ -44,6 +44,7 @@ Required tools: `bash`, `curl`, `git`, `jq`
 | `current_version.txt`         | Input: current versions, maintained in this repository        |
 | `software_linux_amd64.json`   | Output: software files for Linux, generated from software.txt |
 | `product_latest.json`         | Output: latest versions, generated from current_version.txt   |
+| `product_news.atom`           | Output: Atom feed with the new versions                       |
 | `hcl/hcl_domino_software.json`| HCL file list, downloaded for the check (not committed)       |
 | `hcl/software_corrected.txt`  | Proposed corrections, only if needed (not committed)          |
 
@@ -113,7 +114,9 @@ one entry per commit which changed a version. Uncommitted changes are the first 
 ```
 
 A new version has no `previousVersion`, a removed one has no `version`.
-The number of entries is limited by `CHANGES_MAX` (20). A shallow clone has a shorter history.
+`CHANGES_SINCE` (UTC, `YYYYMMDD` or `YYYYMMDDHHMMSS`) sets where the history starts, also for the
+news feed. To keep it for everyone, set the default in the script.
+The number of entries is limited by `CHANGES_MAX` (40). A shallow clone has a shorter history.
 
 To show what changed since an older copy, take the entries which are newer than its `publishDateTime`:
 
@@ -124,6 +127,22 @@ since=$(jq -r .publishDateTime product_latest_old.json)
 ```bash
 jq --arg since "$since" '[.changes[] | select(.publishDateTime > $since)]' product_latest.json
 ```
+
+## product_news.atom
+
+An Atom feed with the newest 20 changes, showing the new versions. Subscribe with any feed reader:
+
+```text
+https://raw.githubusercontent.com/HCL-TECH-SOFTWARE/domino-container/main/software/product_news.atom
+```
+
+It is built from the same history as `changes`, with these differences:
+
+- Removed versions are not listed.
+- A change which was exactly taken back is not listed, and neither is the correction.
+- If the same change happens again later, it is announced as a new entry.
+
+## Find the latest version
 
 Find the latest version of a product:
 
@@ -198,7 +217,13 @@ Every setting can be overridden by an environment variable. Relative paths start
 | `REPO_BRANCH`             | `develop`                               | Used by `-download`                  |
 | `REPO_PATH`               | `software`                              | Used by `-download`                  |
 | `CURL_MAX_TIME`           | `60`                                    | Timeout of a download in seconds     |
-| `CHANGES_MAX`             | `20`                                    | Entries of `changes` in product JSON |
+| `CHANGES_MAX`             | `40`                                    | Entries of `changes` in product JSON |
+| `CHANGES_SINCE`           | `20261101`                              | Start of `changes` and the feed      |
+| `NEWS_FILE`               | `product_news.atom`                     | Atom feed                            |
+| `NEWS_MAX`                | `20`                                    | Entries of the feed                  |
+| `NEWS_TITLE`              | `Domino Container software news`        | Title of the feed                    |
+| `NEWS_LINK`               | GitHub page of `software`               | Link in the feed                     |
+| `NEWS_ID`                 | GitHub address of the feed              | Permanent ID, don't change it        |
 
 A directory on the command line takes precedence over `TXT_DIR`.
 
