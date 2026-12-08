@@ -343,7 +343,6 @@ check_against_hcl()
   write_corrected "$szHclFile"
 }
 
-echo
 
 # software.txt: product|version|fileName[,altFileName or url]|fileID|sha256
 # fileID "x" means there is no HCL file ID
@@ -380,7 +379,7 @@ map(
 
 # current_version.txt: product[-release]|version[|fixpack[|interim fix]]
 # The version is the concatenation of those fields, the same way build.sh reads it.
-# An entry without "release" is the overall latest version of a product
+# A product without a release suffix is the overall latest version: release "latest"
 
 PRODUCT_FILTER='
 map(
@@ -389,7 +388,7 @@ map(
   else
     (.f[1:] | join("")) as $version
     | {invalid: 0, n: .n,
-       e: (((.f[0] | capture("^(?<product>.+)-(?<release>[0-9][0-9.]*)$")) // {product: .f[0]})
+       e: (((.f[0] | capture("^(?<product>.+)-(?<release>[0-9][0-9.]*)$")) // {product: .f[0], release: "latest"})
            + {version: $version}),
        issues: [
          (if (.f[0] | plain) then empty else issue("invalid character in product: \(.f[0])") end),
@@ -399,6 +398,7 @@ map(
 )
 | {invalid: (map(.invalid) | add // 0), issues: map(.issues[]), entries: map(select(.invalid == 0) | {n, e})}'
 
+echo
 
 DOWNLOAD=0
 
@@ -426,8 +426,6 @@ if [ "$DOWNLOAD" = "1" ]; then
   download_txt_files || exit 1
 fi
 
-echo
-
 # Run all steps, even if one of them reports issues
 txt_to_json "$SOFTWARE_TXT_FILE" "$SOFTWARE_JSON_FILE" software "$SOFTWARE_FILTER"
 txt_to_json "$VERSION_TXT_FILE" "$PRODUCT_JSON_FILE" product "$PRODUCT_FILTER"
@@ -440,7 +438,7 @@ if [ -s "$ISSUE_FILE" ]; then
   echo
   cat "$ISSUE_FILE"
 else
-  echo "Entries OK"
+  echo "No issues found"
 fi
 
 if [ -s "$WARNING_FILE" ]; then
@@ -455,7 +453,7 @@ if [ "$CORRECTED_LINES" != "0" ]; then
   echo "Proposed corrections for $CORRECTED_LINES lines: $HCL_DIR/$SOFTWARE_CORRECTED_FILE"
 fi
 
-echo 
+echo
 
 if [ "$GENERATE_FAILED" = "1" ]; then
   exit 1

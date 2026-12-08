@@ -23,7 +23,6 @@ This directory is supposed to contain the original downloaded files from [My HCL
 Make sure to keep the file name unchanged otherwise build scripts will not work.
 The build script shows missing download packages and points you to the right download location.
 
-
 # Software and product information as JSON
 
 `gen_container_software_json.sh` turns the two text files of this directory into JSON files
@@ -83,7 +82,7 @@ Required tools: `bash`, `curl`, `git`, `jq`
 {
   "publishDateTime": "20261208140103",
   "product": [
-    { "product": "domino", "version": "14.5.1FP1" },
+    { "product": "domino", "release": "latest", "version": "14.5.1FP1" },
     { "product": "domino", "release": "14.0", "version": "14.0FP5" }
   ]
 }
@@ -93,8 +92,14 @@ Required tools: `bash`, `curl`, `git`, `jq`
 |-------------------|--------------------------------------------------------------------------|
 | `publishDateTime` | Last change of current_version.txt (UTC, `YYYYMMDDHHMMSS`)               |
 | `product`         | Product name                                                             |
-| `release`         | Optional: release branch. Without it the entry is the overall latest one |
-| `version`         | Latest version                                                           |
+| `release`         | Release branch, or `latest` for the overall latest version               |
+| `version`         | Latest version of the release                                            |
+
+Find the latest version of a product:
+
+```bash
+jq -r '.product[] | select(.product == "domino" and .release == "latest") | .version' product_latest.json
+```
 
 `publishDateTime` is the date of the last commit of the text file, or the time of the run if
 the file has uncommitted changes. It is omitted outside of a git repository.
