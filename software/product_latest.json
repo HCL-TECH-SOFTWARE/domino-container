@@ -1,10 +1,10 @@
 {
-  "publishDateTime": "20261208151055",
+  "publishDateTime": "20261209154905",
   "product": [
     {
       "product": "domino",
       "release": "latest",
-      "version": "14.5.1FP1"
+      "version": "14.5.1FP2"
     },
     {
       "product": "domino",
@@ -39,11 +39,6 @@
     {
       "product": "traveler",
       "release": "latest",
-      "version": "14.5.1FP2"
-    },
-    {
-      "product": "traveler",
-      "release": "14.5.1",
       "version": "14.5.1FP2"
     },
     {
@@ -154,130 +149,13 @@
   ],
   "changes": [
     {
-      "publishDateTime": "20261208151055",
-      "product": [
-        {
-          "product": "domino",
-          "release": "latest",
-          "previousVersion": "14.5.1FP2",
-          "version": "14.5.1FP1"
-        }
-      ]
-    },
-    {
-      "publishDateTime": "20261208134229",
+      "publishDateTime": "20261209154905",
       "product": [
         {
           "product": "domino",
           "release": "latest",
           "previousVersion": "14.5.1FP1",
           "version": "14.5.1FP2"
-        },
-        {
-          "product": "domino",
-          "release": "14.5.1",
-          "previousVersion": "14.5.1FP1"
-        }
-      ]
-    },
-    {
-      "publishDateTime": "20261204183531",
-      "product": [
-        {
-          "product": "safelinx",
-          "release": "latest",
-          "previousVersion": "1.4.5",
-          "version": "1.4.5fp1"
-        },
-        {
-          "product": "nomadweb",
-          "release": "latest",
-          "previousVersion": "1.0.21",
-          "version": "1.0.22"
-        },
-        {
-          "product": "nomad",
-          "release": "latest",
-          "previousVersion": "1.0.21",
-          "version": "1.0.22"
-        }
-      ]
-    },
-    {
-      "publishDateTime": "20261119121326",
-      "product": [
-        {
-          "product": "verse",
-          "release": "latest",
-          "previousVersion": "3.2.7",
-          "version": "3.2.8"
-        }
-      ]
-    },
-    {
-      "publishDateTime": "20261113092116",
-      "product": [
-        {
-          "product": "traveler",
-          "release": "latest",
-          "previousVersion": "14.5.1FP1",
-          "version": "14.5.1FP2"
-        },
-        {
-          "product": "traveler",
-          "release": "14.5.1",
-          "previousVersion": "14.5.1",
-          "version": "14.5.1FP2"
-        },
-        {
-          "product": "traveler",
-          "release": "14.5",
-          "previousVersion": "14.5"
-        }
-      ]
-    },
-    {
-      "publishDateTime": "20261031114445",
-      "product": [
-        {
-          "product": "tika",
-          "release": "latest",
-          "previousVersion": "3.3.2",
-          "version": "3.3.3"
-        }
-      ]
-    },
-    {
-      "publishDateTime": "20261029011942",
-      "product": [
-        {
-          "product": "leap",
-          "release": "latest",
-          "previousVersion": "1.1.11",
-          "version": "1.1.12"
-        }
-      ]
-    },
-    {
-      "publishDateTime": "20260915202728",
-      "product": [
-        {
-          "product": "nomadweb",
-          "release": "latest",
-          "previousVersion": "1.0.19IF1",
-          "version": "1.0.21"
-        },
-        {
-          "product": "nomad",
-          "release": "latest",
-          "previousVersion": "1.0.20",
-          "version": "1.0.21"
-        },
-        {
-          "product": "domrestapi",
-          "release": "latest",
-          "previousVersion": "1.1.7",
-          "version": "1.1.8"
         }
       ]
     }

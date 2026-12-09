@@ -1,5 +1,5 @@
 {
-  "publishDateTime": "20261208134229",
+  "publishDateTime": "20261209154905",
   "software": [
     {
       "product": "domino",
@@ -218,6 +218,13 @@
       "fileName": "Domino_1451FP1_Linux.tar",
       "fileID": "H8ahuVLgHHNjKLgDz2QmU",
       "sha256": "b0a63346355ea1d1f2c267aa7c97d7f94068cfe40f25a8bd41491b55be72f097"
+    },
+    {
+      "product": "domino",
+      "version": "14.5.1FP2",
+      "fileName": "Domino_1451FP2_Linux.tar",
+      "fileID": "OowB2FfgJoV27yVAjokJY",
+      "sha256": "6f2c316fca0e0250488f434713610caf39f41e61a0df641777535d65422bc986"
     },
     {
       "product": "domlp",

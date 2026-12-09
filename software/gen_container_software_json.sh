@@ -77,7 +77,7 @@ CHANGES_MAX="${CHANGES_MAX:-40}"
 
 # Only changes from this time on are listed in "changes" and in the news feed.
 # UTC, YYYYMMDD or YYYYMMDDHHMMSS. Set but empty: the whole history.
-CHANGES_SINCE="${CHANGES_SINCE-20261101}"
+CHANGES_SINCE="${CHANGES_SINCE-20261209}"
 
 NEWS_FILE="${NEWS_FILE:-product_news.atom}"
 NEWS_MAX="${NEWS_MAX:-20}"
