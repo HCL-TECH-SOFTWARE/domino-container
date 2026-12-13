@@ -1,5 +1,5 @@
 {
-  "publishDateTime": "20261209154905",
+  "publishDateTime": "20261213231549",
   "product": [
     {
       "product": "domino",
@@ -24,12 +24,12 @@
     {
       "product": "domiq",
       "release": "latest",
-      "version": "14.5.1FP1"
+      "version": "14.5.1FP2"
     },
     {
       "product": "domiq",
       "release": "14.5.1",
-      "version": "14.5.1FP1"
+      "version": "14.5.1FP2"
     },
     {
       "product": "domiq",
@@ -89,7 +89,7 @@
     {
       "product": "borg",
       "release": "latest",
-      "version": "1.4.1"
+      "version": "1.4.5"
     },
     {
       "product": "domborg",
@@ -99,12 +99,12 @@
     {
       "product": "node_exporter",
       "release": "latest",
-      "version": "1.12.1"
+      "version": "1.13.1"
     },
     {
       "product": "alloy",
       "release": "latest",
-      "version": "1.12.2"
+      "version": "1.22.1"
     },
     {
       "product": "domprom",
@@ -149,7 +149,42 @@
   ],
   "changes": [
     {
-      "publishDateTime": "20261209154905",
+      "publishDateTime": "20261213231549",
+      "product": [
+        {
+          "product": "domiq",
+          "release": "latest",
+          "previousVersion": "14.5.1FP1",
+          "version": "14.5.1FP2"
+        },
+        {
+          "product": "domiq",
+          "release": "14.5.1",
+          "previousVersion": "14.5.1FP1",
+          "version": "14.5.1FP2"
+        },
+        {
+          "product": "borg",
+          "release": "latest",
+          "previousVersion": "1.4.1",
+          "version": "1.4.5"
+        },
+        {
+          "product": "node_exporter",
+          "release": "latest",
+          "previousVersion": "1.12.1",
+          "version": "1.13.1"
+        },
+        {
+          "product": "alloy",
+          "release": "latest",
+          "previousVersion": "1.12.2",
+          "version": "1.22.1"
+        }
+      ]
+    },
+    {
+      "publishDateTime": "20261209160500",
       "product": [
         {
           "product": "domino",

@@ -3,13 +3,24 @@
   <title>Domino Container software news</title>
   <id>https://github.com/HCL-TECH-SOFTWARE/domino-container/software/product_news.atom</id>
   <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-  <updated>2026-12-09T15:49:05Z</updated>
+  <updated>2026-12-13T23:15:49Z</updated>
   <author><name>Domino Container software news</name></author>
+  <entry>
+    <title>alloy 1.22.1, borg 1.4.5, domiq 14.5.1FP2, node_exporter 1.13.1</title>
+    <id>urn:software-news:domiq-latest-14.5.1FP1-14.5.1FP2%2Cdomiq-14.5.1-14.5.1FP1-14.5.1FP2%2Cborg-latest-1.4.1-1.4.5%2Cnode_exporter-latest-1.12.1-1.13.1%2Calloy-latest-1.12.2-1.22.1</id>
+    <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
+    <updated>2026-12-13T23:15:49Z</updated>
+    <content type="html">domiq: 14.5.1FP2&lt;br/&gt;
+domiq 14.5.1: 14.5.1FP2&lt;br/&gt;
+borg: 1.4.5&lt;br/&gt;
+node_exporter: 1.13.1&lt;br/&gt;
+alloy: 1.22.1</content>
+  </entry>
   <entry>
     <title>domino 14.5.1FP2</title>
     <id>urn:software-news:domino-latest-14.5.1FP1-14.5.1FP2</id>
     <link href="https://github.com/HCL-TECH-SOFTWARE/domino-container/tree/main/software"/>
-    <updated>2026-12-09T15:49:05Z</updated>
+    <updated>2026-12-09T16:05:00Z</updated>
     <content type="html">domino: 14.5.1FP2</content>
   </entry>
 </feed>

@@ -2,8 +2,8 @@ domino|14.5.1|FP2
 domino-14.5|14.5|FP1
 domino-14.0|14.0|FP5
 domino-12.0.2|12.0.2|FP8
-domiq|14.5.1FP1
-domiq-14.5.1|14.5.1FP1
+domiq|14.5.1FP2
+domiq-14.5.1|14.5.1FP2
 domiq-14.5|14.5
 traveler|14.5.1FP2
 leap|1.1.12
@@ -15,10 +15,10 @@ nomadweb|1.0.22
 nomad|1.0.22
 domrestapi|1.1.8
 tika|3.3.3
-borg|1.4.1
+borg|1.4.5
 domborg|0.9.7
-node_exporter|1.12.1
-alloy|1.12.2
+node_exporter|1.13.1
+alloy|1.22.1
 domprom|1.0.8
 domfwd|1.0.2
 iqsuite|28.3.1

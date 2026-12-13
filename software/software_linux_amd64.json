@@ -1,5 +1,5 @@
 {
-  "publishDateTime": "20261209154905",
+  "publishDateTime": "20261213231549",
   "software": [
     {
       "product": "domino",
@@ -530,13 +530,6 @@
     },
     {
       "product": "borg",
-      "version": "1.2.7",
-      "fileName": "borg-linuxnew64-1.2.7",
-      "url": "https://github.com/borgbackup/borg/releases/download/1.2.7/borg-linuxnew64",
-      "sha256": "d8d3313ebaf48ba135001b7f230b494259f112e56adf0d5f952af999742e1190"
-    },
-    {
-      "product": "borg",
       "version": "1.2.8",
       "fileName": "borg-linuxnew64-1.2.8",
       "url": "https://github.com/borgbackup/borg/releases/download/1.2.8/borg-linuxnew64",
@@ -548,6 +541,13 @@
       "fileName": "borg-linux-glibc231",
       "url": "https://github.com/borgbackup/borg/releases/download/1.4.1/borg-linux-glibc231",
       "sha256": "814c5b6f5e877366aaa790494a79be7a1eeced7e7fa659aaac429cf613276ab8"
+    },
+    {
+      "product": "borg",
+      "version": "1.4.5",
+      "fileName": "borg-linux-glibc231-x86_64",
+      "url": "https://github.com/borgbackup/borg/releases/download/1.4.5/borg-linux-glibc231-x86_64",
+      "sha256": "c8457f70660064d0f45b38283ab4cc65b342970012013201d3aec713a75898fb"
     },
     {
       "product": "domborg",
@@ -747,38 +747,10 @@
     },
     {
       "product": "domiq",
-      "version": "14.5",
-      "fileName": "LlamaServerforDominoIQ_080525_Linux.zip",
-      "fileID": "fl51IpNNWMLhcVqCVG89l",
-      "sha256": "3021f0149e7f10e8f9fcf96f9732326979d89952b96b62f209a3394f38e60477"
-    },
-    {
-      "product": "domiq",
-      "version": "14.5.1",
-      "fileName": "LlamaServerforDominoIQ_030426_Linux.zip",
-      "fileID": "8pXCsZ4b6dKPMNQSzLZ92",
-      "sha256": "78f2386c2731964bbe79337086679e74f5c304e3b81e579c7caf9df309c973e9"
-    },
-    {
-      "product": "domiq",
-      "version": "14.5.1FP1",
-      "fileName": "lamaServerforDominoIQ_061726_Linux.zip",
-      "fileID": "6MDWN8QLQHtOSiRyLHunj",
-      "sha256": "a20ec9f9d6967da9a618fda000aa965c163632803672deff9d56d07a34aa52a7"
-    },
-    {
-      "product": "node_exporter",
-      "version": "1.10.2",
-      "fileName": "node_exporter-1.10.2.linux-amd64.tar.gz",
-      "url": "https://github.com/prometheus/node_exporter/releases/download/v1.10.2/node_exporter-1.10.2.linux-amd64.tar.gz",
-      "sha256": "c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b"
-    },
-    {
-      "product": "node_exporter",
-      "version": "1.11.1",
-      "fileName": "node_exporter-1.11.1.linux-amd64.tar.gz",
-      "url": "https://github.com/prometheus/node_exporter/releases/download/v1.11.1/node_exporter-1.11.1.linux-amd64.tar.gz",
-      "sha256": "9f5ea48e5bc7b656f8a91a32e7d7deb89f70f73dabd0d974418aca15f37d6810"
+      "version": "14.5.1FP2",
+      "fileName": "LlamaServerforDominoIQ_101426_Linux.zip",
+      "fileID": "anv7bwkaUT4B1gsmbBwgU",
+      "sha256": "5754c32ce94867c0a82255839d3f26e04acbc6aee62b5e9f5dc780f3966cbc9f"
     },
     {
       "product": "node_exporter",
@@ -788,11 +760,25 @@
       "sha256": "b51d8a76aa2a9156a55d501aca6276fae09e262259a5e4e831d2c2222f084e63"
     },
     {
+      "product": "node_exporter",
+      "version": "1.13.1",
+      "fileName": "node_exporter-1.13.1.linux-amd64.tar.gz",
+      "url": "https://github.com/prometheus/node_exporter/releases/download/v1.13.1/node_exporter-1.13.1.linux-amd64.tar.gz",
+      "sha256": "5c00c5234f1ee45900b25539a5a0ab82146a098c15c16a4ec3bc855b597a6477"
+    },
+    {
       "product": "alloy",
       "version": "1.12.2",
-      "fileName": "alloy-linux-amd64.zip",
+      "fileName": "alloy-1.12.1-linux-amd64.zip",
       "url": "https://github.com/grafana/alloy/releases/download/v1.12.2/alloy-linux-amd64.zip",
       "sha256": "7d12882f9c270804beeae3d519e995a1fcff18b7f50d6c5894438df0c799763a"
+    },
+    {
+      "product": "alloy",
+      "version": "1.22.1",
+      "fileName": "alloy-1.22.1-linux-amd64.zip",
+      "url": "https://github.com/grafana/alloy/releases/download/v1.22.1/alloy-linux-amd64.zip",
+      "sha256": "e4217fa90d5030aa2a1d4ea2b4300b0a4b54f9a11f5e81f2c83e6f1c80376e57"
     },
     {
       "product": "domprom",
