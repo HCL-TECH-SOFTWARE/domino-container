@@ -14,7 +14,7 @@ safelinx|1.4.5fp1
 nomadweb|1.0.22
 nomad|1.0.22
 domrestapi|1.1.8
-tika|3.3.3
+tika|3.4.0
 borg|1.4.5
 domborg|0.9.7
 node_exporter|1.13.1

@@ -491,14 +491,41 @@ header $LINUX_PRETTY_NAME
 # Wait until server is started
 wait_for_string $CONSOLE_LOG "Server started on physical node" 100
 
+header "Tika Server"
+
 # Start Tika process and get version
 $CONTAINER_CMD exec $CONTAINER_NAME bash -c '/opt/hcl/domino/notes/latest/linux/jvm/bin/java -jar /opt/hcl/domino/notes/latest/linux/tika-server.jar -noFork --port 1234 > /tmp/tika.log 2>&1 &'
-TIKA_VERSION_STR=$($CONTAINER_CMD exec $CONTAINER_NAME curl --retry 10 --retry-delay 1 --retry-connrefused --silent http://127.0.0.1:1234/version)
-# Try again after one second to ensure we get a proper result
-sleep 1
-TIKA_VERSION_STR=$($CONTAINER_CMD exec $CONTAINER_NAME curl --retry 10 --retry-delay 1 --retry-connrefused --silent http://127.0.0.1:1234/version)
-TIKA_VERSION=$(echo "$TIKA_VERSION_STR" | awk -F "Apache Tika" '{print $2}' | xargs)
 
+# Start Tika process and get version
+TIKA_BEGIN=$SECONDS
+$CONTAINER_CMD exec $CONTAINER_NAME bash -c '/opt/hcl/domino/notes/latest/linux/jvm/bin/java -jar /opt/hcl/domino/notes/latest/linux/tika-server.jar -noFork --port 1234 > /tmp/tika.log 2>&1 &'
+
+TIKA_END=$SECONDS
+TIKA_RUNTIME_SECONDS=$(expr $TIKA_END - $TIKA_BEGIN)
+
+echo "Tika process launched (took $TIKA_RUNTIME_SECONDS seconds)"
+
+# First version check
+TIKA_BEGIN=$SECONDS
+TIKA_VERSION_STR=$($CONTAINER_CMD exec $CONTAINER_NAME curl --retry 30 --retry-delay 1 --retry-connrefused --silent http://127.0.0.1:1234/version)
+
+TIKA_END=$SECONDS
+TIKA_RUNTIME_SECONDS=$(expr $TIKA_END - $TIKA_BEGIN)
+
+echo "First Tika version check (took $TIKA_RUNTIME_SECONDS seconds) [$TIKA_VERSION_STR]"
+
+# Try again after 5 seconds to ensure we get a proper result
+sleep 5
+
+TIKA_BEGIN=$SECONDS
+TIKA_VERSION_STR=$($CONTAINER_CMD exec $CONTAINER_NAME curl --retry 20 --retry-delay 1 --retry-connrefused --silent http://127.0.0.1:1234/version)
+
+TIKA_END=$SECONDS
+TIKA_RUNTIME_SECONDS=$(expr $TIKA_END - $TIKA_BEGIN)
+
+echo "Second Tika version check (took $TIKA_RUNTIME_SECONDS seconds) [$TIKA_VERSION_STR]"
+
+TIKA_VERSION=$(echo "$TIKA_VERSION_STR" | awk -F "Apache Tika" '{print $2}' | xargs)
 
 # Get Java Timezone Info
 header "Basic Java Timezone Test"
