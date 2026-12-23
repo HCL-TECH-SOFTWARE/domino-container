@@ -1620,6 +1620,7 @@ check_linux_update()
   elif [ -x /sbin/apk ]; then
     header "Updating Linux via apk"
     /sbin/apk update
+    /sbin/apk upgrade
 
   else
     log_error "No packet manager to update Linux"

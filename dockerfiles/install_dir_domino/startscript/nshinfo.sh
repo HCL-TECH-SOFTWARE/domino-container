@@ -216,14 +216,11 @@ print_infos()
     get_entry LINUX_ID /etc/os-release "ID=" "="
   fi
 
-  LINUX_KERNEL=$(uname -r)
-
-  if [ ! -x /sbin/apk ]; then
-    if command -v getconf >/dev/null 2>&1; then
-      LINUX_GLIBC_VERSION=$(getconf GNU_LIBC_VERSION | awk '{print $NF}')
-    fi
+  if command -v getconf >/dev/null 2>&1; then
+    LINUX_GLIBC_VERSION=$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{print $NF}')
   fi
 
+  LINUX_KERNEL=$(uname -r)
   LINUX_ARCH==$(uname -m)
   LINUX_UPTIME=$( awk '{x=$1/86400;y=($1%86400)/3600;z=($1%3600)/60} {printf("%d day, %d hour %d min\n",x,y,z)}' /proc/uptime )
   LINUX_LOAD_AVG=$(awk -F " " '{printf $1 "  " $2 "  " $3}' /proc/loadavg)

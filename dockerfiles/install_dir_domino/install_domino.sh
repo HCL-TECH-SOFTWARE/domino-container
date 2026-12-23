@@ -2164,6 +2164,12 @@ remove_directory "$Notes_ExecDirectory/_HCL Domino_installation"
 # Remove Traveler uninstaller --> we never uninstall but rebuild from scratch
 remove_directory "$Notes_ExecDirectory/_HCL_Traveler_installation"
 
+# Remove Fixpack installer notes data backup files
+remove_directory "$Notes_ExecDirectory/data1_bck"
+
+# Remove Fixpack installer Java backup files
+find "$Notes_ExecDirectory/ndext/" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*' -exec rm -rf {} +
+
 # Remove InstallAnywhere uninstaller JVMs (name differs depending on version)
 remove_directory "$Notes_ExecDirectory/IA_jre"
 remove_directory "$Notes_ExecDirectory/jre"
