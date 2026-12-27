@@ -1107,6 +1107,31 @@ install_postgresql-jdbc()
 }
 
 
+check_jdbc_driver()
+{
+  local DRIVER_NAME=$1
+  local DRIVER_VERSION=$2
+
+  if [ -z "$DRIVER_VERSION" ]; then
+    return 0
+  fi
+
+  # -e follows the link and also fails for a link pointing nowhere
+  if [ ! -e "$JVM_LIB_INSTALL_DIRECTORY/$DRIVER_NAME.jar" ]; then
+    log_error "Requested driver not installed: $DRIVER_NAME $DRIVER_VERSION"
+    exit 1
+  fi
+
+  # Traveler is optional. Only if installed, it needs the driver as well
+  if [ -e "$Notes_ExecDirectory/Traveler/lib" ] && [ ! -e "$Notes_ExecDirectory/Traveler/lib/$DRIVER_NAME.jar" ]; then
+    log_error "Requested driver not available for Traveler: $DRIVER_NAME $DRIVER_VERSION"
+    exit 1
+  fi
+
+  log_ok "Driver installed: $DRIVER_NAME $DRIVER_VERSION"
+}
+
+
 install_mariadb-jdbc()
 {
   if [ -z "$MARIADB_JDBC_VERSION" ]; then
@@ -1994,6 +2019,12 @@ install_mysql_jdbc
 install_mssql_jdbc
 install_postgresql-jdbc
 install_mariadb-jdbc
+
+# Fail the build if a requested driver is missing
+check_jdbc_driver mysql-jdbc "$MYSQL_JDBC_VERSION"
+check_jdbc_driver mssql-jdbc "$MSSQL_JDBC_VERSION"
+check_jdbc_driver postgresql-jdbc "$POSTGRESQL_JDBC_VERSION"
+check_jdbc_driver mariadb-jdbc "$MARIADB_JDBC_VERSION"
 
 # Install Domino Leap if requested
 install_leap "$LEAP_VERSION"

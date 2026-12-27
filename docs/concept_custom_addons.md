@@ -22,10 +22,14 @@ All changes would be lost when the container is recreated.
 
 The `build.sh` command provides the option to add custom add-ons by using the the option `-custom-addon=` or as the help command of the build-script describes it:
 
-**-custom-addon=**  specify a tar file with additional Domino add-on software to install format: (https://)file.taz#sha256checksum
+**-custom-addon=**  specify a tar file with additional Domino add-on software to install format: (https://)file.taz#sha256checksum#version
 
 You can add multiple add-ons by separating the values with a comma (,).
 So every add-on can be in its own tarball.
+
+The version at the end is optional (`file#sha256checksum#version`). It is recorded in the image label
+`DominoContainer.custom-addons` and as the version of the installed add-on. Without it the label holds the name only, and
+the installed add-on takes the version from `version.txt` in the tarball, or the build time.
 
 The tarball can be either placed on a web server reachable from your build machine with a http(s) link.
 Or it can be loaded from the same location where all install packages were downloaded (default: /local/software).

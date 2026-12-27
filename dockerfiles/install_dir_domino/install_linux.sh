@@ -21,6 +21,74 @@ LINUX_PACKAGE_LIST_DIFF=/tmp/package_list_diff.txt
 . $INSTALL_DIR/script_lib.sh
 
 
+install_custom_gdb()
+{
+  if [ -z "$CUSTOM_GDB" ]; then
+    return 0
+  fi
+
+  header "Installing custom gdb"
+
+  local GDB_FILE=$(echo "$CUSTOM_GDB" | cut -f1 -d"#" | xargs)
+  local GDB_HASH=$(echo "$CUSTOM_GDB" | cut -f2 -d"#" -s | xargs)
+  local GDB_DIR="$INSTALL_DIR/custom_gdb"
+
+  if [ -z "$GDB_HASH" ]; then
+    log_error "No hash specified for custom gdb: [$CUSTOM_GDB]"
+    exit 1
+  fi
+
+  install_if_missing curl
+
+  mkdir -p "$GDB_DIR"
+  cd "$GDB_DIR"
+
+  # A name is taken from the download location, a URL is used as it is
+  case "$GDB_FILE" in
+    *://*)
+      ;;
+
+    *)
+      GDB_FILE="$DownloadFrom/$GDB_FILE"
+      ;;
+  esac
+
+  # Installations without download server use the software directory
+  case "$GDB_FILE" in
+    file://*)
+      GDB_FILE="${GDB_FILE#file://}"
+
+      if [ "$(sha256sum "$GDB_FILE" | cut -f1 -d" ")" != "$GDB_HASH" ]; then
+        log_error "Cannot use custom gdb: [$GDB_FILE] - File not found or hash does not match"
+        exit 1
+      fi
+
+      tar -xzf "$GDB_FILE" --no-same-owner
+      ;;
+
+    *)
+      download_tar_with_hash "$DownloadFrom" "$CUSTOM_GDB"
+      ;;
+  esac
+
+  if [ ! -e gdb ]; then
+    log_error "No gdb binary found in: [$GDB_FILE]"
+    exit 1
+  fi
+
+  install -o root -g root -m 755 gdb /usr/bin/gdb
+
+  # Fails here and not during a crash if gdb was built for another base
+  if ! /usr/bin/gdb --version; then
+    log_error "Custom gdb does not run on this system"
+    exit 1
+  fi
+
+  cd "$INSTALL_DIR"
+  rm -rf "$GDB_DIR"
+}
+
+
 install_linux_packages()
 {
   header "Installing required and useful Linux packages"
@@ -32,7 +100,11 @@ install_linux_packages()
 
   # Special package list for Archlinux
   if [ -x /usr/bin/pacman ]; then
-    install_packages which inetutils vi glibc-locales gdb
+    install_packages which inetutils vi glibc-locales
+
+    if [ -z "$CUSTOM_GDB" ]; then
+      install_packages gdb
+    fi
     return 0
   fi
 
@@ -40,7 +112,9 @@ install_linux_packages()
   install_packages lsof ncurses which file net-tools diffutils findutils gettext gzip tar unzip tzdata less shadow-utils
 
   # SUSE does not have gdb-minimal
-  if [ -x /usr/bin/zypper ]; then
+  if [ -n "$CUSTOM_GDB" ]; then
+    echo "Custom gdb specified. Not installing the gdb package"
+  elif [ -x /usr/bin/zypper ]; then
     install_package gdb
   # AzureLinux does also not have gdb-minimal
   elif grep -q '^ID=azurelinux' /etc/os-release; then
@@ -585,6 +659,7 @@ else
   fi
 
   install_linux_packages
+  install_custom_gdb
 
   glibc_lang_update
   header "glibc locales installed"

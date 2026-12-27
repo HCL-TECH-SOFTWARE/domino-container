@@ -482,9 +482,30 @@ LINUX_VERSION=$($CONTAINER_CMD exec $CONTAINER_NAME cat /etc/os-release | grep "
 kernelVersion="$($CONTAINER_CMD exec $CONTAINER_NAME uname -r)"
 kernelBuildTime="$($CONTAINER_CMD exec $CONTAINER_NAME uname -v)"
 glibcVersion=$($CONTAINER_CMD exec $CONTAINER_NAME ldd --version| head -1 | rev | cut -d' ' -f1 | rev)
+
+# Which gdb is installed: the name of the distribution package, "custom" for an own build or "none"
+gdbPackage=$($CONTAINER_CMD exec $CONTAINER_NAME bash -c '
+  GDB_BIN=$(command -v gdb) || { echo none; exit 0; }
+  GDB_BIN=$(readlink -f "$GDB_BIN")
+  if command -v rpm >/dev/null 2>&1; then
+    rpm -qf "$GDB_BIN" --qf "%{NAME}\n" 2>/dev/null || echo custom
+  elif command -v dpkg >/dev/null 2>&1; then
+    OWNER=$(dpkg -S "$GDB_BIN" 2>/dev/null | cut -d: -f1)
+    echo "${OWNER:-custom}"
+  else
+    echo unknown
+  fi')
+
+# rpm prints "is not owned by any package" on standard output
+case "$gdbPackage" in
+  *"not owned"*)
+    gdbPackage=custom
+    ;;
+esac
+
+gdbVersion=$($CONTAINER_CMD exec $CONTAINER_NAME bash -c 'gdb --version 2>/dev/null' 2>/dev/null | head -1 | awk '{print $NF}')
 timezone=$($CONTAINER_CMD exec $CONTAINER_NAME readlink /etc/localtime | awk -F'/zoneinfo/' '{print $2}')
 javaVersion=$($CONTAINER_CMD exec $CONTAINER_NAME /opt/hcl/domino/notes/latest/linux/jvm/bin/java -version 2>&1 | grep "openjdk version" | awk -F "openjdk version" '{print $2}' | xargs)
-curl_version=$($CONTAINER_CMD exec $CONTAINER_NAME curl -V)
 
 header $LINUX_PRETTY_NAME
 
@@ -493,6 +514,8 @@ if ! $CONTAINER_CMD exec $CONTAINER_NAME sh -c 'command -v curl' >/dev/null 2>&1
   header "Installing curl in the test container"
   $CONTAINER_CMD exec -u 0 $CONTAINER_NAME bash -c '. /opt/domino-container/scripts/script_lib.sh; install_package curl'
 fi
+
+curl_version=$($CONTAINER_CMD exec $CONTAINER_NAME curl -V)
 
 # Wait until server is started
 wait_for_string $CONSOLE_LOG "Server started on physical node" 100
@@ -568,6 +591,8 @@ log_json "containerPlatformVersion" "$CONTAINER_RUNTIME_VERSION"
 log_json "kernelVersion" "$kernelVersion"
 log_json "kernelBuildTime" "$kernelBuildTime"
 log_json "glibcVersion" "$glibcVersion"
+log_json "gdbPackage" "$gdbPackage"
+log_json "gdbVersion" "$gdbVersion"
 log_json "timezone" "$timezone"
 log_json "javaTimezone" "$javaTimezone"
 log_json "javaVersion" "$javaVersion"
@@ -665,40 +690,43 @@ borg_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find /usr/bin/borg 2>/dev/null
 log_addon_detected "$borg_binary" "Borg Backup"
 
 domborg_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find /usr/bin/nshborg 2>/dev/null)
-log_addon_detected "$borg_binary" "Domino Borg Backup helper"
+log_addon_detected "$domborg_binary" "Domino Borg Backup helper"
 
 
-# Dedect JDBC drivers for Traveler / Domino
+# Detect JDBC drivers. Always needed for Domino, and for Traveler only if the image contains Traveler
 
-if [ -e "/opt/hcl/domino/notes/latest/linux/Traveler" ]; then
+TRAVELER_LIB=/opt/hcl/domino/notes/latest/linux/Traveler/lib
 
-  mysql_jdbc_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find /opt/hcl/domino/notes/latest/linux/Traveler/lib -name "mysql-jdbc.jar" 2>/dev/null)
-  log_addon_detected "$mysql_jdbc_binary" "MySQL JDBC driver for Traveler"
+# Prints the driver path for Domino. Prints nothing if it is missing for Domino or for an installed Traveler
+detect_jdbc_driver()
+{
+  local DRIVER_JAR=$1
 
-  mssql_jdbc_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find /opt/hcl/domino/notes/latest/linux/Traveler/lib -name "mssql-jdbc.jar" 2>/dev/null)
-  log_addon_detected "$mssql_jdbc_binary" "Microsoft JDBC driver for Traveler"
+  # test -e follows the link and also fails for a link pointing nowhere
+  if ! $CONTAINER_CMD exec $CONTAINER_NAME test -e "$JVM_LIB_INSTALL_DIRECTORY/$DRIVER_JAR"; then
+    return 0
+  fi
 
-  postgresql_jdbc_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find /opt/hcl/domino/notes/latest/linux/Traveler/lib -name "postgresql-jdbc.jar" 2>/dev/null)
-  log_addon_detected "$postgresql_jdbc_binary" "PostgreSQL JDBC driver for Traveler"
+  if $CONTAINER_CMD exec $CONTAINER_NAME test -d "$TRAVELER_LIB"; then
+    if ! $CONTAINER_CMD exec $CONTAINER_NAME test -e "$TRAVELER_LIB/$DRIVER_JAR"; then
+      return 0
+    fi
+  fi
 
-  mariadb_jdbc_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find /opt/hcl/domino/notes/latest/linux/Traveler/lib -name "mariadb-jdbc.jar" 2>/dev/null)
-  log_addon_detected "$mariadb_jdbc_binary" "MariaDB JDBC driver for Traveler"
+  echo "$JVM_LIB_INSTALL_DIRECTORY/$DRIVER_JAR"
+}
 
-else
+mysql_jdbc_binary=$(detect_jdbc_driver mysql-jdbc.jar)
+log_addon_detected "$mysql_jdbc_binary" "MySQL JDBC driver"
 
-  mysql_jdbc_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find "$JVM_LIB_INSTALL_DIRECTORY" -name "mysql-jdbc.jar" 2>/dev/null)
-  log_addon_detected "$mysql_jdbc_binary" "MySQL JDBC driver for Domino"
+mssql_jdbc_binary=$(detect_jdbc_driver mssql-jdbc.jar)
+log_addon_detected "$mssql_jdbc_binary" "Microsoft JDBC driver"
 
-  mssql_jdbc_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find "$JVM_LIB_INSTALL_DIRECTORY" -name "mssql-jdbc.jar" 2>/dev/null)
-  log_addon_detected "$mssql_jdbc_binary" "Microsoft JDBC driver for Domino"
+postgresql_jdbc_binary=$(detect_jdbc_driver postgresql-jdbc.jar)
+log_addon_detected "$postgresql_jdbc_binary" "PostgreSQL JDBC driver"
 
-  postgresql_jdbc_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find "$JVM_LIB_INSTALL_DIRECTORY" -name "postgresql-jdbc.jar" 2>/dev/null)
-  log_addon_detected "$postgresql_jdbc_binary" "PostgreSQL JDBC driver for Domino"
-
-  mariadb_jdbc_binary=$($CONTAINER_CMD exec $CONTAINER_NAME find "$JVM_LIB_INSTALL_DIRECTORY" -name "mariadb-jdbc.jar" 2>/dev/null)
-  log_addon_detected "$mariadb_jdbc_binary" "MariaDB JDBC driver for Domino"
-
-fi
+mariadb_jdbc_binary=$(detect_jdbc_driver mariadb-jdbc.jar)
+log_addon_detected "$mariadb_jdbc_binary" "MariaDB JDBC driver"
 
 
 OLDIFS=$IFS

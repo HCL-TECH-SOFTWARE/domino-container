@@ -162,7 +162,8 @@ Options
 -k8s-runas       adds K8s runas user support
 -linuxpkg=<pkg>  add on or more Linux packages to the container image. Multiple pgks are separated by blank and require quotes
 -startscript=x   installs specified start script version from software repository
--custom-addon=x  specify a tar file with additional Domino add-on sofware to install format: (https://)file.taz#sha256checksum
+-custom-addon=x  specify a tar file with additional Domino add-on sofware to install format: (https://)file.taz#sha256checksum#version
+-gdb=x           tar file with a custom gdb used instead of the Linux package format: (https://)file.tar.gz#sha256checksum#version
 -software=<dir>  explicitly specify SOFTWARE_DIR and override cfg file
 
 SafeLinx options
@@ -181,3 +182,26 @@ Examples:
   build.sh traveler 12.0.2
 
 ```
+
+### Custom gdb
+
+`-gdb=` installs your own `gdb` instead of the Linux package (`gdb-minimal` or `gdb`). The tar file contains the
+binary `gdb` in its top directory. It has to be built for the Linux version of the image.
+
+Format: `file#sha256#version`
+
+- **file:** a name is taken from the software location (download server or software directory), a URL is used as it is
+- **sha256:** required checksum of the tar file
+- **version:** optional, written to the image label `DominoContainer.gdb`. Without it the label holds the file name
+
+```
+./build.sh domino -gdb=gdb-18.1-rhel10.3.tar.gz#<sha256>#18.1
+```
+
+To use it for every build, add it to `build.cfg`. A `-gdb=` on the command line wins over this setting:
+
+```
+CUSTOM_GDB="gdb-18.1-rhel10.3.tar.gz#<sha256>#18.1"
+```
+
+The option is not supported for the HCL image build.

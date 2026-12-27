@@ -398,6 +398,7 @@ usage()
   echo "-k8s-runas       adds K8s runas user support"
   echo "-startscript=x   installs specified start script version from software repository"
   echo "-custom-addon=x  specify a tar file with additional Domino add-on software to install format: (https://)file.taz#sha256checksum"
+  echo "-gdb=x           tar file with a custom gdb used instead of the Linux package format: (https://)file.tar.gz#sha256checksum#version"
   echo "-software=<dir>  explicitly specify SOFTWARE_DIR and override cfg file "
   echo "-update          update repositories and check for updating scripts (build.sh, dominoctl, domdownload)"
   echo
@@ -502,6 +503,7 @@ dump_config()
   echo "LINUX_HOMEDIR          : [$LINUX_HOMEDIR]"
   echo "STARTSCRIPT_VER        : [$STARTSCRIPT_VER]"
   echo "CUSTOM_ADD_ONS         : [$CUSTOM_ADD_ONS]"
+  echo "CUSTOM_GDB             : [$CUSTOM_GDB]"
   echo "EXPOSED_PORTS          : [$EXPOSED_PORTS]"
   echo "LinuxYumUpdate         : [$LinuxYumUpdate]"
   echo "DOMINO_LANG            : [$DOMINO_LANG]"
@@ -1365,6 +1367,7 @@ build_domino()
     --label DominoContainer.buildtime="$BUILDTIME" \
     --label DominoContainer.addons="$CONTAINER_DOMINO_ADDONS" \
     --label DominoContainer.custom-addons="$CONTAINER_DOMINO_CUSTOM_ADDONS" \
+    --label DominoContainer.gdb="$(get_custom_gdb_version)" \
     --label DominoContainer.baseimage="$BASE_IMAGE" \
     --build-arg PROD_NAME=$PROD_NAME \
     --build-arg PROD_VER=$PROD_VER \
@@ -1416,6 +1419,7 @@ build_domino()
     --build-arg MSSQL_INSTALL="$MSSQL_INSTALL" \
     --build-arg STARTSCRIPT_VER="$STARTSCRIPT_VER" \
     --build-arg CUSTOM_ADD_ONS="$CUSTOM_ADD_ONS" \
+    --build-arg CUSTOM_GDB="$CUSTOM_GDB" \
     --build-arg DOMINO_LANG="$DOMINO_LANG" \
     --build-arg LINUX_LANG="$LINUX_LANG" \
     --build-arg K8S_RUNAS_USER_SUPPORT="$K8S_RUNAS_USER_SUPPORT" \
@@ -3035,6 +3039,7 @@ load_conf()
   local LINUX_PKG_SKIP_SELECT=$LINUX_PKG_SKIP
   local LINUX_HOMEDIR_SELECT=$LINUX_HOMEDIR
   local CUSTOM_ADD_ONS_SELECT=$CUSTOM_ADD_ONS
+  local CUSTOM_GDB_SELECT=$CUSTOM_GDB
   local BORG_SELECT=$BORG_VERSION
   local TIKA_SELECT=$TIKA_VERSION
   local MYSQL_JDBC_SELECT=$MYSQL_JDBC_VERSION
@@ -3121,6 +3126,7 @@ load_conf()
   if [ -n "$LINUX_PKG_REMOVE_SELECT" ];  then LINUX_PKG_REMOVE=$LINUX_PKG_REMOVE_SELECT; fi
   if [ -n "$LINUX_PKG_SKIP_SELECT" ];    then LINUX_PKG_SKIP=$LINUX_PKG_SKIP_SELECT; fi
   if [ -n "$CUSTOM_ADD_ONS_SELECT" ];    then CUSTOM_ADD_ONS=$CUSTOM_ADD_ONS_SELECT; fi
+  if [ -n "$CUSTOM_GDB_SELECT" ];        then CUSTOM_GDB=$CUSTOM_GDB_SELECT; fi
   if [ -n "$BORG_SELECT" ];              then BORG_VERSION=$BORG_SELECT; fi
   if [ -n "$TIKA_SELECT" ];              then TIKA_VERSION=$TIKA_SELECT; fi
   if [ -n "$MYSQL_JDBC_SELECT" ];        then MYSQL_JDBC_VERSION=$MYSQL_JDBC_SELECT; fi
@@ -3189,6 +3195,7 @@ write_conf()
   if [ -n "$LINUX_PKG_REMOVE" ]; then echo "LINUX_PKG_REMOVE=\"$LINUX_PKG_REMOVE\"" >> "$BUILD_CONF"; fi
   if [ -n "$LINUX_PKG_SKIP" ];   then echo "LINUX_PKG_SKIP=\"$LINUX_PKG_SKIP\""     >> "$BUILD_CONF"; fi
   if [ -n "$CUSTOM_ADD_ONS" ];   then echo "CUSTOM_ADD_ONS=$CUSTOM_ADD_ONS"         >> "$BUILD_CONF"; fi
+  if [ -n "$CUSTOM_GDB" ];       then echo "CUSTOM_GDB=\"$CUSTOM_GDB\""             >> "$BUILD_CONF"; fi
   if [ -n "$LINUX_HOMEDIR" ];    then echo "LINUX_HOMEDIR=$LINUX_HOMEDIR"           >> "$BUILD_CONF"; fi
   if [ -n "$DOCKER_TZ" ];        then echo "DOCKER_TZ=$DOCKER_TZ"                   >> "$BUILD_CONF"; fi
   if [ -n "$LINUX_LANG" ];       then echo "LINUX_LANG=$LINUX_LANG"                 >> "$BUILD_CONF"; fi
@@ -3248,6 +3255,7 @@ edit_conf()
 
   # Reset certain variables before reload
   CUSTOM_ADD_ONS=
+  CUSTOM_GDB=
   FROM_IMAGE=
   BORG_VERSION=
   TIKA_VERSION=
@@ -3258,6 +3266,33 @@ edit_conf()
   MARIADB_JDBC_VERSION=
 
   load_conf
+}
+
+
+get_custom_gdb_version()
+{
+  if [ -z "$CUSTOM_GDB" ]; then
+    return 0
+  fi
+
+  # Format: file#hash#version. Without version the file name is used
+  local GDB_VER=$(echo "$CUSTOM_GDB" | cut -f3 -d# -s)
+
+  if [ -z "$GDB_VER" ]; then
+    GDB_VER=$(basename "$(echo "$CUSTOM_GDB" | cut -f1 -d#)")
+  fi
+
+  echo "$GDB_VER"
+}
+
+
+display_custom_gdb()
+{
+  if [ -z "$CUSTOM_GDB" ]; then
+    return 0
+  fi
+
+  echo " GDB        : $(echo "$CUSTOM_GDB" | cut -f1 -d#)"
 }
 
 
@@ -3408,6 +3443,7 @@ select_software()
     echo
 
     display_custom_add_ons
+    display_custom_gdb
     if [ -n "$TIKA_VERSION" ]; then
       echo " Tika Server: $TIKA_VERSION"
     fi
@@ -3685,6 +3721,7 @@ install_domino_native()
   export DOMIQ_VERSION
   export NSHMAILX_VERSION
   export CUSTOM_ADD_ONS
+  export CUSTOM_GDB
   export DOMINO_LANG
   export LINUX_LANG
   export DominoResponseFile
@@ -3803,6 +3840,7 @@ install_domino_pct()
   add_pct_build_env MSSQL_INSTALL
   add_pct_build_env STARTSCRIPT_VER
   add_pct_build_env CUSTOM_ADD_ONS
+  add_pct_build_env CUSTOM_GDB
   add_pct_build_env DOMINO_LANG
   add_pct_build_env LINUX_LANG
   add_pct_build_env DominoResponseFile
@@ -3811,7 +3849,7 @@ install_domino_pct()
 
   # Configuration value defaults 
 
-  : "${PCT_LINUX_TEMPLATE:=local:vztmpl/ubuntu-24.04-standard_24.04-2_amd64.tar.zst}"
+  : "${PCT_LINUX_TEMPLATE:=local:vztmpl/ubuntu-26.04-standard_26.04-1_amd64.tar.zst}"
   : "${PCT_STORAGE:=local-zfs}"
   : "${PCT_DATA_POOL:=rpool/data}"
   : "${PCT_SIZE:=20}"
@@ -3972,6 +4010,7 @@ install_domino_pct()
   echo "domino=$DOMINO_VERSION" > "$LABEL_FILE"
   echo "addons=$CONTAINER_DOMINO_ADDONS" >> "$LABEL_FILE"
   echo "custom_addons=$CONTAINER_DOMINO_CUSTOM_ADDONS" >> "$LABEL_FILE"
+  echo "gdb=$(get_custom_gdb_version)" >> "$LABEL_FILE"
 
   # Tear down temporary build container
   if [ "$PCT_ID" = "$PCT_TEMP_BUILD_ID" ]; then
@@ -4336,6 +4375,10 @@ for a in "$@"; do
 
     -custom-add-ons=*|+custom-add-ons=*)
       CUSTOM_ADD_ONS=$(echo "$a" | cut -f2 -d= -s)
+      ;;
+
+    -gdb=*|+gdb=*)
+      CUSTOM_GDB=${a#*=}
       ;;
 
     -from=*)
@@ -4969,6 +5012,22 @@ if [ "$CHECK_SOFTWARE" = "yes" ]; then
 
   if [ -n "$CUSTOM_ADD_ONS" ]; then
     check_custom_software "$CUSTOM_ADD_ONS"
+  fi
+
+  if [ -n "$CUSTOM_GDB" ]; then
+    case "$CUSTOM_GDB" in
+      *#?*)
+        ;;
+      *)
+        log_error_exit "Custom gdb needs a hash: -gdb=<file or URL>#<sha256>"
+        ;;
+    esac
+
+    if [ "$DOCKER_FILE" = "dockerfile_hcl" ]; then
+      log_error_exit "Custom gdb is not supported for the HCL image build"
+    fi
+
+    check_custom_software "$CUSTOM_GDB"
   fi
 
   check_all_software
