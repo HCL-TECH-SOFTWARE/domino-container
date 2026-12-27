@@ -488,6 +488,12 @@ curl_version=$($CONTAINER_CMD exec $CONTAINER_NAME curl -V)
 
 header $LINUX_PRETTY_NAME
 
+# Images without curl get it for the test run only
+if ! $CONTAINER_CMD exec $CONTAINER_NAME sh -c 'command -v curl' >/dev/null 2>&1; then
+  header "Installing curl in the test container"
+  $CONTAINER_CMD exec -u 0 $CONTAINER_NAME bash -c '. /opt/domino-container/scripts/script_lib.sh; install_package curl'
+fi
+
 # Wait until server is started
 wait_for_string $CONSOLE_LOG "Server started on physical node" 100
 
