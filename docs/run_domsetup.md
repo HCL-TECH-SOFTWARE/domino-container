@@ -86,6 +86,37 @@ Custom configuration passing a server.id
 ## Command Line Usage
 
 
+### Using `domsetup.sh` as the client
+
+The [Domino start script](https://github.com/nashcom/domino-startscript) project contains a `domsetup.sh`, which is the
+client for the setup listener in the container image. It posts the OTS JSON file and optionally the `server.id`.
+It needs `bash`, `curl`, `openssl` and `jq`.
+
+First server:
+
+```
+./domsetup.sh ots.json
+```
+
+Additional server with its `server.id`:
+
+```
+./domsetup.sh ots.json server.id
+```
+
+The host name is read from the OTS JSON file and the default port is `1352`. Common options:
+
+```
+-port=<port number>     Port of the setup listener, if published on another port
+-ip=<address>           IP address or DNS name to connect to
+-allow_untrusted        Accept the self-signed certificate
+-token=<value>          Token to verify the server and authenticate the client (DOMSETUP_TOKEN)
+-promptempty            Prompt for missing parameters, such as the password
+```
+
+Run `./domsetup.sh -help` for all options and environment variables.
+
+
 ### Uploading an OTS JSON via `curl`
 
 To upload an OTS JSON file the file can just be posted to the `/ots` URL.
@@ -155,7 +186,7 @@ The default value for this file is `/run/secrets/domsetup/env`
 | **DOMSETUP_HOST**           | Hostname used for setup operations.                                              | System hostname                 |
 | **DOMSETUP_HTTPS_PORT**     | HTTPS port the setup web UI listens on (must be >= 1024.                         | `1352`                          |
 | **DOMSETUP_USER**           | Username for Basic authentication.                                               | `admin`                         |
-| **DOMSETUP_PASSWORD**       | Password for setup user. Can point to a file path containing the password.       | `/tmp/domsetup-key.pass`        |
+| **DOMSETUP_PASSWORD**       | Password for setup user. Can point to a file path containing the password.       | *(unset, no login)*             |
 | **DOMSETUP_BEARER**         | Bearer token for authentication (used instead of username/password).             | *(unset)*                       |
 | **DOMSETUP_CERT_FILE**      | TLS certificate file to use for HTTPS.                                           | `/tmp/domsetup-cert.pem`        |
 | **DOMSETUP_KEY_FILE**       | Private key file associated with the TLS certificate.                            | `/tmp/domsetup-key.pem`         |
