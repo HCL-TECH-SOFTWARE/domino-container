@@ -592,8 +592,8 @@ harden_linux_bins()
 
   header "Hardening Linux base image"
 
-  # Remove SUID for all processes running with root
-  find / -perm -4000 -type f -user root -exec chmod -s {} \; 2>/dev/null
+  # Remove SUID and SGID from all files
+  find / -perm /6000 -type f -exec chmod ug-s {} \; 2>/dev/null
 }
 
 

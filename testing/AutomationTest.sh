@@ -492,6 +492,9 @@ gdbPackage=$($CONTAINER_CMD exec $CONTAINER_NAME bash -c '
   elif command -v dpkg >/dev/null 2>&1; then
     OWNER=$(dpkg -S "$GDB_BIN" 2>/dev/null | cut -d: -f1)
     echo "${OWNER:-custom}"
+  elif command -v apk >/dev/null 2>&1; then
+    OWNER=$(apk info -W "$GDB_BIN" 2>/dev/null | sed -nE "s/.* is owned by (.+)-[^-]+-r[0-9]+$/\1/p")
+    echo "${OWNER:-custom}"
   else
     echo unknown
   fi')
@@ -1550,19 +1553,20 @@ fi
 
 header "Security check"
 
-# Check if no binary has SUID set for root
+# Check that no file has SUID or SGID set. Only the K8s runAsUser helper needs SUID
 
 ERROR_MSG=
 
-SUID_BIN_COUNT=$($CONTAINER_CMD exec $CONTAINER_NAME find /opt -perm -4000 -type f -user root 2>/dev/null | wc -l)
+SUID_FIND="find / -xdev -type f -perm /6000 ! -name nuid2pw"
+SUID_BIN_COUNT=$($CONTAINER_CMD exec $CONTAINER_NAME $SUID_FIND 2>/dev/null | wc -l)
 
 if [ "$SUID_BIN_COUNT" != "0" ]; then
-  ERROR_MSG="$SUID_BIN_COUNT binaries have SUID set for root"
-  header "Files with SUID for root"
-  $CONTAINER_CMD exec $CONTAINER_NAME find /opt -perm -4000 -type f -user root
+  ERROR_MSG="$SUID_BIN_COUNT files have SUID or SGID set"
+  header "Files with SUID or SGID"
+  $CONTAINER_CMD exec $CONTAINER_NAME $SUID_FIND -ls 2>/dev/null
 fi
 
-test_result "security.no-suid-bin" "Ensure not binaries have SUID set for root" "" "$ERROR_MSG"
+test_result "security.no-suid-bin" "Ensure no files have SUID or SGID set" "" "$ERROR_MSG"
 
 
 # Ensure /opt/hcl is not writable
